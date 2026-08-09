@@ -1,0 +1,317 @@
+# ============================================================
+#  Noir 설정 파일
+# ============================================================
+#  - 쿨타임 단위는 s=초, m=분, h=시간, d=일 입니다. (예: 30s, 15m, 1h, 1d)
+#  - 값을 바꾼 뒤 /noiradmin reload 로 적용합니다. 창고(nationchest)만 서버 재시작이 필요합니다.
+#  - 맨 아래 advanced 항목은 평소에 건드릴 필요가 없습니다.
+# ============================================================
+
+core:
+  # 코어를 새로 만들 때의 체력입니다. 클수록 점령에 오래 걸립니다.
+  default-max-hp: 10000
+
+  # 코어를 한 번 때릴 때 최소한 깎이는 체력입니다. 0이면 무기 공격력을 그대로 씁니다.
+  minimum-attack-damage: 0
+
+  # 점령 직후 무적 시간(초)입니다. 뺏자마자 다시 뺏기는 일을 막아 줍니다.
+  capture-protection-seconds: 1.0
+
+  # 코어에서 이 거리(블록) 안에 들어오면 코어 체력 바가 보입니다.
+  bossbar-radius: 400
+
+  # 마지막 공격 후 이 시간(초)이 지나면 공격 체력 바가 사라집니다.
+  attack-bossbar-timeout-seconds: 5
+
+  # 체력이 이 비율(%) 아래로 떨어지면 소유 국가에 경고합니다. 비우면 경고하지 않습니다.
+  hp-alert-thresholds:
+    - 75
+    - 50
+
+  # 공격이 멎으면 코어 체력이 스스로 차오릅니다.
+  regeneration:
+    # 마지막 공격 후 회복이 시작되기까지의 시간(초)입니다.
+    delay-seconds: 120
+    # 회복 주기(초)입니다.
+    interval-seconds: 3
+    # 한 번에 회복하는 체력입니다. 0이면 회복하지 않고, %를 붙이면 최대 체력 기준 비율입니다. (예: 5%)
+    amount: 10
+
+  # 소유 국가가 아닌 사람이 코어 주변 구역에 드나들면 양쪽에 알립니다.
+  zone:
+    # 알림이 울리는 범위(블록)입니다.
+    radius: 500
+    # true면 전쟁 중에만 알립니다.
+    war-only: false
+
+  # 전쟁 막판에 우르르 몰려와 순식간에 뺏는 것을 막는 기능들입니다.
+  anti-rush:
+    # 한 플레이어가 1초에 코어를 때릴 수 있는 횟수입니다. 0이면 제한하지 않습니다.
+    per-player-hits-per-second: 20
+
+    # 요새화 : 코어를 오래 지킬수록 코어가 단단해집니다.
+    fortify:
+      enabled: false
+      # 방어력이 최대치까지 오르는 데 걸리는 시간(분)입니다. 코어를 뺏기면 처음부터 다시 쌓입니다.
+      ramp-minutes: 60
+      # 최대로 줄일 수 있는 피해 비율입니다. 0 이상 1 미만이어야 합니다.
+      max-damage-reduction: 0.6
+
+    # 연장전 : 한창 싸우는 중에 전쟁이 끝나 버리는 것을 막아 줍니다.
+    # 연장전이 도는 동안에는 /noiradmin war stop 대신 forcestop 을 써야 끝납니다.
+    overtime:
+      enabled: false
+      # 최근 이 시간(초) 안에 공격받은 코어가 있으면 전쟁 종료를 미룹니다.
+      combat-window-seconds: 30
+      # 아무리 길어도 이 시간(분)까지만 연장합니다.
+      max-extension-minutes: 10
+
+  # /코어이동 쿨타임입니다.
+  teleport-cooldown: 15m
+
+  # /코어이동 후 실제로 이동하기까지의 시간(초)입니다. 0이면 즉시 이동하며, 움직이거나 맞으면 취소됩니다.
+  teleport-warmup-seconds: 10
+
+  # 상황별 효과음입니다. sound 에는 마인크래프트 사운드 이름, volume 은 0 이상, pitch 는 0~2 를 씁니다.
+  sounds:
+    war-start:
+      enabled: true
+      sound: ITEM_GOAT_HORN_SOUND_0
+      volume: 1.0
+      pitch: 1.0
+    war-stop:
+      enabled: true
+      sound: BLOCK_BEACON_DEACTIVATE
+      volume: 1.0
+      pitch: 0.8
+    war-overtime:
+      enabled: true
+      sound: ITEM_GOAT_HORN_SOUND_0
+      volume: 1.0
+      pitch: 1.2
+    teleport-start:
+      enabled: true
+      sound: BLOCK_BEACON_ACTIVATE
+      volume: 0.8
+      pitch: 1.2
+    teleport-success:
+      enabled: true
+      sound: ENTITY_ENDERMAN_TELEPORT
+      volume: 0.8
+      pitch: 1.0
+    capture:
+      enabled: true
+      sound: BLOCK_BELL_RESONATE
+      volume: 1.0
+      pitch: 0.9
+    hp-alert:
+      enabled: true
+      sound: BLOCK_BELL_USE
+      volume: 1.0
+      pitch: 0.6
+
+  # 특수 코어를 가진 국가는 접속 중인 국가원 전원이 버프를 받고, 코어를 뺏기면 저절로 사라집니다.
+  # /noiradmin addbuff <코어> <아래 이름> 으로 붙입니다. level 은 게임에 보이는 레벨이며 1이 가장 약합니다.
+  # ambient, particles, icon 을 false 로 적으면 입자나 아이콘을 숨깁니다.
+  buff-presets:
+    strength:
+      effects:
+        - type: strength
+          level: 1
+    warrior:
+      effects:
+        - type: strength
+          level: 1
+    guardian:
+      effects:
+        - type: resistance
+          level: 1
+    swift:
+      effects:
+        - type: speed
+          level: 1
+
+nation:
+  # 아래 쿨타임은 irochi.noir.cooldown.bypass 권한으로 무시됩니다. 항목별 권한은 bypass.<종류> 입니다.
+
+  # 국가 한 곳의 최대 인원입니다. 0이면 제한하지 않고, 관리자가 넣어 줄 때는 적용되지 않습니다.
+  max-members: 0
+
+  # 국가 이름의 최대 글자 수입니다.
+  name-max-length: 16
+
+  # 쓸 수 없는 국가 이름입니다. 대소문자를 구분하지 않으며, 반드시 따옴표로 감싸 주세요.
+  # none 과 없음 은 /noiradmin setowner 의 소유 해제 인자라서 기본으로 막아 둡니다.
+  name-blacklist:
+    - "none"
+    - "null"
+    - "없음"
+
+  # 국가 텔레포트 지점 개수입니다. 메뉴 버튼은 한 줄에 가운데 정렬로 알아서 깔리며, 최대 9개입니다.
+  teleport-slots: 4
+
+  # /국가 텔레포트 쿨타임입니다. 지점마다 따로 적용됩니다.
+  teleport-cooldown: 10m
+
+  # /국가 텔레포트 후 실제로 이동하기까지의 시간(초)입니다. 0이면 즉시 이동합니다.
+  teleport-warmup-seconds: 10
+
+  # 국가 생성 쿨타임입니다. 만드는 순간 걸리므로 해체 후 바로 다시 만드는 것도 막힙니다.
+  create-cooldown: 6h
+
+  # /국가 텔레포트설정 쿨타임입니다. 몇 번 지점이든 하나로 묶어서 적용됩니다.
+  set-teleport-cooldown: 2h
+
+  # 같은 사람에게 다시 초대를 보낼 수 있을 때까지의 시간입니다.
+  invite-cooldown: 1m
+
+  # 보낸 초대가 사라질 때까지의 시간입니다.
+  invite-expire: 1m
+
+  # 국가에서 나온 뒤 다른 국가의 초대를 수락할 수 있을 때까지의 시간입니다.
+  rejoin-cooldown: 6h
+
+  # 국가 초대를 받은 사람에게 나는 소리입니다.
+  sounds:
+    invite-received:
+      enabled: true
+      sound: ENTITY_EXPERIENCE_ORB_PICKUP
+      volume: 0.8
+      pitch: 1.4
+
+menu:
+  # Shift + F 로 메인 메뉴를 여는 단축키입니다. false여도 /메뉴 명령어로는 열립니다.
+  shortcut-enabled: true
+
+combat:
+  # 플레이어끼리 싸우면 '전투 중' 상태가 되고, 이 시간(초) 동안 유지됩니다.
+  tag-seconds: 45
+
+  # 같은 국가원끼리 피해를 줄 수 있는지 정합니다.
+  # false면 근접, 투사체, 포션, 불, TNT, 길들인 동물까지 모두 막힙니다.
+  friendly-fire: false
+
+  # 전투 중 금지되는 행동들입니다. irochi.noir.combat.bypass 권한이 있으면 모두 제외됩니다.
+  restrictions:
+    # 메인 메뉴와 코어 메뉴를 열 수 없습니다.
+    menu: true
+    # 국가 창고를 열 수 없습니다.
+    nation-chest: true
+    # 텔레포트를 사용할 수 없습니다.
+    teleport: true
+    # 그대로 접속을 끊으면 즉시 사망 처리됩니다.
+    logout-death: true
+    # 여기 적힌 명령어를 쓸 수 없습니다. 별칭과 <플러그인>:<명령어> 형식은 자동으로 함께 막힙니다.
+    blocked-commands:
+      - spawn
+      - lobby
+      - warp
+      - rtp
+
+# ------------------------------------------------------------
+#  아래 nationchest 항목은 서버를 재시작해야 적용됩니다.
+# ------------------------------------------------------------
+nationchest:
+  # 창고 한 칸의 크기입니다. 9, 18, 27, 36, 45, 54 중에서 고르며, 다른 값은 가장 가까운 아래쪽으로 보정됩니다.
+  size: 54
+
+  # 국가가 쓸 수 있는 창고 개수입니다. 메뉴 버튼은 한 줄에 가운데 정렬로 알아서 깔리며, 최대 9개입니다.
+  max-number: 2
+
+  # 창고를 쓰는 데 필요한 최소 국가원 수입니다. 관리자에게는 적용되지 않습니다.
+  min-members: 3
+
+  # true면 창고 하나를 한 번에 한 명만 열 수 있습니다. 관리자에게는 적용되지 않습니다.
+  exclusive-open: true
+
+  # 창고를 열고 닫을 때, 그리고 열 수 없을 때 나는 소리입니다.
+  sounds:
+    open:
+      sound: BLOCK_CHEST_OPEN
+      volume: 0.6
+      pitch: 1.0
+    close:
+      sound: BLOCK_CHEST_CLOSE
+      volume: 0.6
+      pitch: 1.0
+    error:
+      sound: ENTITY_VILLAGER_NO
+      volume: 0.7
+      pitch: 1.0
+
+# ============================================================
+#  고급 설정
+#
+#  문제를 진단하거나 성능을 손봐야 하는 경우가 아니라면 그대로 두는 것을 권합니다.
+#  여기서 쓰는 ticks 는 마인크래프트의 시간 단위입니다. 20 ticks = 1초입니다.
+# ============================================================
+advanced:
+  # 플레이어가 코어 근처에 있는지 확인하는 주기(ticks)입니다. 줄이면 반응이 빨라지고 서버가 더 바빠집니다.
+  proximity-check-interval-ticks: 10
+
+  # 코어의 공격 판정이 사라졌는지 확인하고 되살리는 주기(ticks)입니다.
+  integrity-interval-ticks: 100
+
+  # 구역 안의 적이 몇 명인지 소유 국가에 알려 주는 간격(분)입니다. 적이 없으면 보내지 않습니다.
+  zone-report-interval-minutes: 10
+
+  # 특수 코어 버프를 다시 걸어 주는 주기(ticks)입니다. 짧게 걸고 갱신하므로 코어를 뺏기면 저절로 사라집니다.
+  buff-refresh-interval-ticks: 20
+
+  # 열려 있는 창고를 자동 저장하는 간격(ticks)입니다. 늘리면 가벼워지는 대신 갑작스러운 종료 때 잃는 내용이 많아집니다.
+  nationchest-save-interval-ticks: 100
+
+  # 국가 이름에 쓸 수 있는 글자입니다. 정규식 문자 목록 형식으로 적습니다.
+  nation-name-pattern: "[A-Za-z0-9가-힣]"
+
+  # 화면 중앙에 뜨는 큰 글씨(타이틀)의 표시 시간(초)입니다. 코어 점령과 전쟁 알림에 함께 쓰입니다.
+  title-times:
+    fade-in: 0.25
+    stay: 3.0
+    fade-out: 0.5
+
+  # 코어 체력 바의 색입니다. 체력 비율이 high-threshold 보다 크면 high, low-threshold 보다 크면 medium, 그 아래면 low 입니다.
+  # 쓸 수 있는 색 : PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+  bossbar-colors:
+    high-threshold: 0.5
+    low-threshold: 0.25
+    high: GREEN
+    medium: YELLOW
+    low: RED
+
+  # 개인 메뉴에서 다른 플러그인의 기능을 열어 줍니다. command 는 '/' 없이 적고, 비우면 '사용 불가'로 표시됩니다.
+  # required-plugin 을 비우면 플러그인 이름 대신 명령어 등록 여부만 확인합니다.
+  menu-integrations:
+    kill-message:
+      required-plugin: ""
+      command: ""
+    chat-color:
+      required-plugin: ""
+      command: ""
+    suffix:
+      required-plugin: ""
+      command: ""
+
+  # dynmap 지도에 표시되는 코어 마커입니다. dynmap이 없으면 무시됩니다.
+  dynmap:
+    # dynmap이 제공하는 아이콘 이름입니다. 없는 이름이면 기본 아이콘을 씁니다.
+    icon: star
+    # 지도 레이어 목록에 보이는 이름입니다.
+    layer-name: Core
+    # true면 레이어가 기본으로 꺼져 있습니다.
+    hidden-by-default: false
+    # false면 마커에 소유 국가를 표시하지 않습니다.
+    show-owner: true
+
+  # 코어를 때릴 수 있게 해 주는, 눈에 보이지 않는 판정 상자입니다. 코어가 잘 안 맞을 때만 손대세요.
+  hitbox:
+    # 판정 상자를 위아래로 옮깁니다. 이 값만은 reload로 반영되지 않아 코어를 다시 만들어야 합니다.
+    y-offset: 0.0
+
+    # 판정 상자의 크기입니다. 1~127 사이 값을 쓰며, 클수록 때리기 쉬워집니다.
+    size: 10
+
+    # 서버에서 엔티티 충돌을 꺼 두어도, 판정 상자에 낀 플레이어를 플러그인이 직접 밀어냅니다.
+    push:
+      enabled: true
+      # 밀어내는 세기입니다. 클수록 멀리 튕겨 나갑니다.
+      strength: 0.3

@@ -1,0 +1,177 @@
+# ============================================================
+#  Noir 메인 메뉴 레이아웃
+# ============================================================
+#  - 메인 메뉴 GUI의 화면 배치(슬롯·재료)와 사운드를 정합니다.
+#  - 슬롯 번호는 0부터 시작합니다. (첫 줄: 0-8)
+#  - 모든 문구는 lang/<locale>.yml 의 main-menu.* 키에 있습니다.
+#  - Shift + F 단축키는 config.yml 의 menu, 외부 플러그인 연동은 advanced.menu-integrations 에 있습니다.
+# ============================================================
+
+menus:
+
+  # 메인 메뉴 (3줄): 개인[11] / 코어[13] / 국가[15]
+  main:
+    rows: 3
+    background:
+      material: GRAY_STAINED_GLASS_PANE
+    items:
+      personal:
+        slot: 11
+        material: PLAYER_HEAD
+      core:
+        slot: 13
+        material: BEACON
+      nation:
+        slot: 15
+        material: WHITE_BANNER
+
+  # 개인 메뉴 (3줄): 킬메시지[11] / 채팅색[13] / 칭호[15] / 뒤로[22]
+  personal:
+    rows: 3
+    background:
+      material: GRAY_STAINED_GLASS_PANE
+    items:
+      kill-message:
+        slot: 11
+        available:
+          material: NETHERITE_SWORD
+          hide-attributes: true
+        unavailable:
+          material: GRAY_DYE
+      chat-color:
+        slot: 13
+        available:
+          material: LIME_DYE
+        unavailable:
+          material: GRAY_DYE
+      suffix:
+        slot: 15
+        available:
+          material: NAME_TAG
+        unavailable:
+          material: GRAY_DYE
+      back:
+        slot: 22
+        material: ARROW
+
+  # 국가 메뉴 (5줄): 창고[둘째 줄] / 텔레포트[셋째 줄] / 색상[31] / 뒤로[40]
+  nation:
+    rows: 5
+    background:
+      material: GRAY_STAINED_GLASS_PANE
+    items:
+      # 국가창고 버튼은 둘째 줄에, 국가 텔레포트 버튼은 셋째 줄에 가운데 정렬로 깔립니다.
+      # 개수는 config.yml 의 nationchest.max-number 와 nation.teleport-slots 로만 정합니다.
+      chest:
+        material: CHEST
+      teleport:
+        available:
+          material: ENDER_EYE
+        unavailable:
+          material: ENDER_PEARL
+      color:
+        slot: 31
+        available:
+          material: MAGENTA_DYE
+        unavailable:
+          material: GRAY_DYE
+      back:
+        slot: 40
+        material: ARROW
+
+  # 국가 색상 메뉴 (5줄): 색상 16종[9-24] / 초기화[36] / 뒤로[40]
+  # 색상 이름 문구는 lang/<locale>.yml 의 main-menu.nation-color.colors.<값>.name 에 있습니다.
+  nation-color:
+    rows: 5
+    background:
+      material: GRAY_STAINED_GLASS_PANE
+    colors:
+      black:
+        slot: 9
+        material: BLACK_CONCRETE
+        color: black
+      dark_blue:
+        slot: 10
+        material: BLUE_CONCRETE
+        color: dark_blue
+      dark_green:
+        slot: 11
+        material: GREEN_CONCRETE
+        color: dark_green
+      dark_aqua:
+        slot: 12
+        material: CYAN_CONCRETE
+        color: dark_aqua
+      dark_red:
+        slot: 13
+        material: RED_CONCRETE
+        color: dark_red
+      dark_purple:
+        slot: 14
+        material: PURPLE_CONCRETE
+        color: dark_purple
+      gold:
+        slot: 15
+        material: ORANGE_CONCRETE
+        color: gold
+      gray:
+        slot: 16
+        material: LIGHT_GRAY_CONCRETE
+        color: gray
+      dark_gray:
+        slot: 17
+        material: GRAY_CONCRETE
+        color: dark_gray
+      blue:
+        slot: 18
+        material: LIGHT_BLUE_CONCRETE
+        color: blue
+      green:
+        slot: 19
+        material: LIME_CONCRETE
+        color: green
+      aqua:
+        slot: 20
+        material: DIAMOND_BLOCK
+        color: aqua
+      red:
+        slot: 21
+        material: REDSTONE_BLOCK
+        color: red
+      light_purple:
+        slot: 22
+        material: MAGENTA_CONCRETE
+        color: light_purple
+      yellow:
+        slot: 23
+        material: YELLOW_CONCRETE
+        color: yellow
+      white:
+        slot: 24
+        material: WHITE_CONCRETE
+        color: white
+    items:
+      reset:
+        slot: 36
+        material: MILK_BUCKET
+      back:
+        slot: 40
+        material: ARROW
+
+sounds:
+  open:
+    sound: BLOCK_ENDER_CHEST_OPEN
+    volume: 0.6
+    pitch: 1.2
+  click:
+    sound: UI_BUTTON_CLICK
+    volume: 0.7
+    pitch: 1.1
+  close:
+    sound: BLOCK_ENDER_CHEST_CLOSE
+    volume: 0.6
+    pitch: 1.0
+  error:
+    sound: ENTITY_VILLAGER_NO
+    volume: 0.7
+    pitch: 1.0

@@ -1,0 +1,74 @@
+# ============================================================
+#  Noir 코어 메뉴 레이아웃
+# ============================================================
+#  - 코어 보유 현황 GUI의 화면 배치(슬롯·재료)와 사운드를 정합니다.
+#  - 슬롯 번호는 0부터 시작합니다. (첫 줄: 0-8)
+#  - x, y 는 왼쪽 위를 0, 0 으로 세는 칸 좌표입니다.
+#  - 모든 문구는 lang/<locale>.yml 의 core-menu.* 키에 있습니다.
+# ============================================================
+
+# 메뉴의 줄 수입니다. 1부터 6까지 쓸 수 있습니다.
+rows: 6
+
+# 코어 목록이 깔리는 자리입니다. 여기 들어가는 칸 수만큼이 한 페이지가 됩니다.
+content-area:
+  x: 1
+  y: 1
+  width: 7
+  height: 3
+
+# 빈자리를 채우는 유리판입니다.
+background-item:
+  material: GRAY_STAINED_GLASS_PANE
+
+# 코어 아이콘입니다. 보는 사람의 국가를 기준으로 셋 중 하나가 쓰입니다.
+core-item:
+  owned-material: RECOVERY_COMPASS
+  enemy-material: COMPASS
+  unclaimed-material: CLOCK
+
+# 코어가 하나도 없을 때 보여 줄 아이템입니다.
+empty-item:
+  material: BARRIER
+
+navigation:
+  # 이전·다음 버튼이 놓이는 자리입니다. 버튼은 이 안에 좌우로 붙습니다.
+  paging-area:
+    x: 3
+    y: 5
+    width: 3
+  previous:
+    material: ARROW
+  # 현재 쪽수를 보여 주는 아이템입니다.
+  indicator:
+    slot: 49
+    material: PAPER
+  next:
+    material: ARROW
+  # 메인 메뉴로 돌아가는 버튼입니다.
+  back:
+    slot: 47
+    material: ARROW
+
+# 메뉴를 열고 넘기고 닫을 때, 그리고 쓸 수 없을 때 나는 소리입니다.
+sounds:
+  open:
+    sound: BLOCK_ENDER_CHEST_OPEN
+    volume: 0.6
+    pitch: 1.2
+  page:
+    sound: UI_BUTTON_CLICK
+    volume: 0.7
+    pitch: 1.1
+  click:
+    sound: UI_BUTTON_CLICK
+    volume: 0.7
+    pitch: 1.1
+  close:
+    sound: BLOCK_ENDER_CHEST_CLOSE
+    volume: 0.6
+    pitch: 1.0
+  error:
+    sound: ENTITY_VILLAGER_NO
+    volume: 0.7
+    pitch: 1.0

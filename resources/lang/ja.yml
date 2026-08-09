@@ -1,0 +1,506 @@
+# ============================================================
+#  Noir 日本語言語ファイル
+# ============================================================
+#  - message.* はチャット・コマンド、core-menu.* はコアメニュー、
+#    main-menu.* はメインメニューの文言です。
+#  - 不足しているキーはプラグイン同梱の翻訳で補い、それでも無ければ英語を使います。
+#  - 文言には MiniMessage タグ(<gray>, <#RRGGBB>, <b>...)を使い、
+#    <name> のようなタグの位置に値が入ります。
+#
+#  色のルール
+#  - 先頭の記号で状況を区別します : ⚠ <#FF6B6B> エラー / ✔ <#7EE081> 成功 / ⌛ <#F4C95D> 待機 / ▶ <#F4C95D> 案内
+#  - ⚔ は戦争・コアに使い、色は状況に合わせて選びます : 開始 <#FF6B6B> · 終了 <#67D5E8> · 中立 <#F4C95D> · 占領 <#7EE081>
+#  - 本文 <gray> · 値 <white> · コア名 <#F4C95D> · プレイヤー・国家 <#67D5E8> · ヒント <dark_gray>
+# ============================================================
+message:
+  label-none: なし
+  label-unclaimed: 未占領
+  time-day: "<value>日"
+  time-hour: "<value>時間"
+  time-minute: "<value>分"
+  time-second: "<value>秒"
+  own-nation-attack: "<#FF6B6B>⚠ <gray>自国のコアは攻撃できません。"
+  no-nation-attack: "<#FF6B6B>⚠ <gray>国家に所属していません。 <dark_gray>· /nation create"
+  capture-protected: "<#F4C95D>⌛ <gray>占領直後のため攻撃できません。"
+  war-not-active: "<#FF6B6B>⚔ <gray>今は戦争時間ではありません。"
+  core-under-attack: "<#FF6B6B>⚔ <#F4C95D><name><gray> コアが攻撃されています！"
+  core-hp-alert: "<#FF6B6B>⚔ <#F4C95D><name><gray> コアの体力が <white><percent>%<gray> を下回りました。 <dark_gray>(<hp>/<max-hp>)"
+  zone-entered: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアの区域に入りました。"
+  zone-intrusion: "<#FF6B6B>⚠ <#67D5E8><player><gray> がコア区域 <#F4C95D><name><gray> に侵入しました。 <dark_gray>(<x>, <y>, <z>)"
+  zone-left: "<#F4C95D>▶ <#F4C95D><name><gray> コアの区域から出ました。"
+  zone-departed: "<#F4C95D>▶ <#67D5E8><player><gray> がコア区域 <#F4C95D><name><gray> から出ました。 <dark_gray>(<x>, <y>, <z>)"
+  zone-enemy-count: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアの区域に敵が <white><count>人<gray> います。"
+  nationchest-no-nation: "<#FF6B6B>⚠ <gray>国家に所属していません。 <dark_gray>· /nation create"
+  nationchest-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/nationchest <番号>"
+  nationchest-usage-admin: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/nationchest <番号> [国家名]"
+  nationchest-sub-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/nation chest <番号>"
+  nationchest-sub-usage-admin: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/nation chest <番号> [国家名]"
+  nationchest-invalid-number: "<#FF6B6B>⚠ <gray>倉庫番号は <white>1<gray> 以上の数字です。"
+  nationchest-number-out-of-range: "<#FF6B6B>⚠ <gray>倉庫番号は <white>1<gray>～<white><max><gray> です。"
+  nationchest-nation-changed: "<#FF6B6B>⚠ <gray>所属国家が変わったため使用できません。"
+  nationchest-not-enough-members: "<#FF6B6B>⚠ <gray>国家の人数が <white><min>人<gray> 以上必要です。"
+  nationchest-in-use: "<#F4C95D>⌛ <gray>他のプレイヤーが使用中です。少し待ってください。"
+  nationchest-nation-not-found: "<#FF6B6B>⚠ <#67D5E8><nation><gray> 国家が見つかりません。"
+  nationchest-storage-preparing: "<#F4C95D>⌛ <gray>国家倉庫を準備しています。"
+  nationchest-load-failed: "<#FF6B6B>⚠ <gray>国家倉庫を開けませんでした。少し待ってください。"
+  nationchest-title: "<#F4C95D>国家倉庫 <dark_gray>• <white>#<number> <#67D5E8><nation>"
+  command-player-only: "<#FF6B6B>⚠ <gray>ゲーム内でのみ使用できます。"
+  command-no-permission: "<#FF6B6B>⚠ <gray>このコマンドの権限がありません。"
+  command-not-initialized: "<#FF6B6B>⚠ <gray>プラグインが初期化されていません。"
+  command-desc-nationchest: 国家共用倉庫を開きます
+  command-desc-noiradmin: Noir管理コマンド
+  command-desc-coretp: 所有コアの移動地点へテレポート
+  command-desc-coremenu: コア保有状況GUI
+  command-desc-mainmenu: メインメニューGUI
+  command-desc-nation: 国家の作成・管理コマンド
+  dynmap-label-unclaimed: "<name> (未占領)"
+  dynmap-label-owned: "<name> (占領: <owner>)"
+  command-combat-tagged: "<#FF6B6B>⚔ <gray>戦闘中は使用できません。 <dark_gray>(残り<seconds>秒)"
+  admin-help: |-
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+    <#F4C95D>⚔ <white>Noir管理 <dark_gray>· <gray>/noiradmin <コマンド>
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+    <#F4C95D> create <dark_gray>· <white><ID>                    <gray>コアを作成
+    <#F4C95D> displayname <dark_gray>· <white><ID> <表示名>      <gray>表示名を変更
+    <#F4C95D> addbuff <dark_gray>· <white><ID> <プリセット>      <gray>特殊バフを追加
+    <#F4C95D> removebuff <dark_gray>· <white><ID> <プリセット>   <gray>特殊バフを削除
+    <#F4C95D> remove <dark_gray>· <white><名前>                  <gray>コアを削除
+    <#F4C95D> info   <dark_gray>· <white><名前>                  <gray>詳細を表示
+    <#F4C95D> list                                 <gray>一覧を表示
+    <#F4C95D> settp  <dark_gray>· <white><名前>                  <gray>移動地点を設定
+    <#F4C95D> tp     <dark_gray>· <white><名前>                  <gray>即時移動
+    <#F4C95D> setowner <dark_gray>· <white><名前> <国家|none>    <gray>所有権を変更
+    <#F4C95D> cooldown <dark_gray>· <white><set|clear|info>      <gray>クールタイム管理
+    <#F4C95D> combat <dark_gray>· <white><tag|untag|info>        <gray>戦闘タグ管理
+    <#F4C95D> nation <dark_gray>· <white><join|kick>             <gray>国家へ強制加入・追放
+    <#F4C95D> chatspy                              <gray>国家チャット監視を切替
+    <#F4C95D> reload                               <gray>設定を再読み込み
+    <#F4C95D> war    <dark_gray>· <white><start|stop|forcestop>  <gray>戦争を管理
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+  core-reload-success: "<#7EE081>✔ <gray>設定とメッセージを再読み込みしました。"
+  core-reload-failed: "<#FF6B6B>⚠ <gray>リロードに失敗しました。 <dark_gray>· <reason>"
+  core-create-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin create <ID>"
+  core-invalid-name: "<#FF6B6B>⚠ <gray>IDは英数字 <white>1～32文字<gray> です。"
+  core-invalid-display-name: "<#FF6B6B>⚠ <gray>表示名は <white>1～64文字<gray> です。"
+  core-displayname-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin displayname <ID> <表示名>"
+  core-displayname-success: "<#7EE081>✔ <gray>コア <dark_gray><id><gray> の表示名を <#F4C95D><name><gray> に変更しました。"
+  core-addbuff-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin addbuff <ID> <プリセット>"
+  core-removebuff-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin removebuff <ID> <プリセット>"
+  core-buff-preset-not-found: "<#FF6B6B>⚠ <white><preset><gray> バフプリセットが見つかりません。 <dark_gray>· <available>"
+  core-addbuff-already: "<#FF6B6B>⚠ <#F4C95D><core><gray> コアには既に <white><preset><gray> バフがあります。"
+  core-addbuff-success: "<#7EE081>✔ <#F4C95D><core><gray> コアに <white><preset><gray> バフを追加しました。"
+  core-removebuff-missing: "<#FF6B6B>⚠ <#F4C95D><core><gray> コアに <white><preset><gray> バフはありません。"
+  core-removebuff-success: "<#7EE081>✔ <#F4C95D><core><gray> コアから <white><preset><gray> バフを削除しました。"
+  core-remove-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin remove <名前>"
+  core-info-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin info <名前>"
+  core-settp-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin settp <名前>"
+  core-admin-teleport-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin tp <名前>"
+  core-owner-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin setowner <名前> <国家|none>"
+  core-war-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin war <start|stop|forcestop>"
+  command-player-not-found: "<#FF6B6B>⚠ <#67D5E8><player><gray> が見つかりません。"
+  admin-cooldown-usage: |-
+    <#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin cooldown <コマンド>
+    <#F4C95D> set   <dark_gray>· <white><プレイヤー> <クールタイムID> <時間(30s·10m·1h·1d)>
+    <#F4C95D> clear <dark_gray>· <white><プレイヤー> <クールタイムID|all>
+    <#F4C95D> info  <dark_gray>· <white><プレイヤー> <クールタイムID>
+  admin-cooldown-invalid-duration: "<#FF6B6B>⚠ <gray>時間の形式が不正です。 <dark_gray>· 30s · 10m · 1h · 1d · 秒数"
+  admin-cooldown-set-success: "<#7EE081>✔ <#67D5E8><player><gray> の <white><id><gray> クールタイムを <white><duration><gray> に設定しました。"
+  admin-cooldown-clear-success: "<#7EE081>✔ <#67D5E8><player><gray> の <white><id><gray> クールタイムを削除しました。"
+  admin-cooldown-clear-all-success: "<#7EE081>✔ <#67D5E8><player><gray> のクールタイム <white><count>件<gray> をすべて削除しました。"
+  admin-cooldown-none: "<#FF6B6B>⚠ <#67D5E8><player><gray> に <white><id><gray> クールタイムはありません。"
+  admin-cooldown-info: "<#F4C95D>⌛ <#67D5E8><player><gray> の <white><id><gray> クールタイムは残り <white><remaining><gray> です。"
+  admin-cooldown-bypassed: "<#F4C95D>▶ <#67D5E8><player><gray> はクールタイム無視権限のため適用されませんでした。"
+  admin-combat-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin combat <tag|untag|info> <プレイヤー> [秒]"
+  admin-combat-tag-success: "<#7EE081>✔ <#67D5E8><player><gray> に戦闘タグ <white><seconds>秒<gray> を適用しました。"
+  admin-combat-untag-success: "<#7EE081>✔ <#67D5E8><player><gray> の戦闘タグを解除しました。"
+  admin-combat-not-tagged: "<#FF6B6B>⚠ <#67D5E8><player><gray> は戦闘タグ状態ではありません。"
+  admin-combat-info: "<#FF6B6B>⚔ <#67D5E8><player><gray> の戦闘タグは残り <white><seconds>秒<gray> です。"
+  admin-nation-usage: |-
+    <#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin nation <コマンド>
+    <#F4C95D> join <dark_gray>· <white><国家> <プレイヤー>  <gray>国家へ強制加入 <dark_gray>(オンラインのみ)
+    <#F4C95D> kick <dark_gray>· <white><プレイヤー>         <gray>所属国家から追放
+  admin-nation-join-success: "<#7EE081>✔ <#67D5E8><player><gray> を <#67D5E8><nation><gray> 国家に加入させました。"
+  admin-nation-join-already: "<#FF6B6B>⚠ <#67D5E8><player><gray> は既に <#67D5E8><nation><gray> 国家の所属です。"
+  admin-nation-kick-success: "<#7EE081>✔ <#67D5E8><player><gray> を <#67D5E8><nation><gray> 国家から追放しました。"
+  admin-nation-no-nation: "<#FF6B6B>⚠ <#67D5E8><player><gray> は国家に所属していません。"
+  admin-nation-leader-blocked: "<#FF6B6B>⚠ <#67D5E8><player><gray> は国家長です。 <dark_gray>· 先に解体または委任してください"
+  admin-nation-not-found: "<#FF6B6B>⚠ <#67D5E8><nation><gray> 国家が見つかりません。"
+  core-create-success: "<#7EE081>✔ <#F4C95D><name><gray> コアを作成しました。 <dark_gray>· <id> · <location>"
+  core-remove-success: "<#7EE081>✔ <#F4C95D><name><gray> コアを削除しました。"
+  core-settp-success: "<#7EE081>✔ <#F4C95D><name><gray> コアの移動地点を設定しました。 <dark_gray>· <location>"
+  core-owner-success: "<#7EE081>✔ <#F4C95D><name><gray> コアの所有を <#67D5E8><owner><gray> 国家に変更しました。"
+  core-owner-already: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアは既に <#67D5E8><owner><gray> の所有です。"
+  core-owner-clear-success: "<#7EE081>✔ <#F4C95D><name><gray> コアの所有国家を解除しました。"
+  core-owner-already-unowned: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアには所有国家がありません。"
+  core-owner-nation-not-found: "<#FF6B6B>⚠ <#67D5E8><nation><gray> 国家が見つかりません。"
+  core-duplicate-name: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアは既に存在します。"
+  core-not-found: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアが見つかりません。"
+  core-teleport-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/coretp <名前>"
+  core-teleport-no-nation: "<#FF6B6B>⚠ <gray>国家に所属していません。 <dark_gray>· /nation create"
+  core-teleport-not-owner: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアは <#67D5E8><owner><gray> の所有です。"
+  core-teleport-not-set: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアの移動地点が設定されていません。"
+  core-teleport-success: "<#7EE081>✔ <#F4C95D><name><gray> コアへ移動しました。"
+  core-teleport-failed: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアへ移動できませんでした。少し待ってください。"
+  core-teleport-cooldown: "<#F4C95D>⌛ <#F4C95D><name><gray> コア移動のクールタイムは残り <white><remaining><gray> です。"
+  teleport-warmup: "<#F4C95D>⌛ <white><seconds>秒<gray> 後に移動します。 <dark_gray>· 移動やダメージでキャンセル"
+  teleport-warmup-cancelled: "<#FF6B6B>⚠ <gray>移動をキャンセルしました。"
+  teleport-warmup-already: "<#F4C95D>⌛ <gray>既に移動を準備しています。"
+  core-list-header: "<#F4C95D>⚔ <gray>コア一覧 <white><count>個 <dark_gray>· <gray>戦争 <war>"
+  core-war-status-active: "<#7EE081>進行中"
+  core-war-status-waiting: "<dark_gray>待機中"
+  core-list-empty: "<dark_gray>  └ <gray>登録されたコアはありません。"
+  core-list-entry: "<dark_gray>  ├ <#F4C95D><name> <dark_gray><id> <#67D5E8><owner> <white><hp><dark_gray>/<max-hp><protected>"
+  core-list-protected: " <#F4C95D>保護中"
+  core-info: |-
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+    <#F4C95D>⚔ <white><name>
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+    <gray>ID          <white><id>
+    <gray>所有国家    <#67D5E8><owner>
+    <gray>体力        <bar> <white><hp><dark_gray>/<max-hp>
+    <gray>保護        <protection>
+    <gray>バフ        <white><buffs>
+    <gray>位置        <white><location>
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+  core-info-fortify: "<#F4C95D>▶ <gray>要塞化 <dark_gray>· <gray>受けるダメージ <white><percent>%<gray> 減少"
+  core-info-protected-active: "<#F4C95D>保護中"
+  core-info-protected-none: "<dark_gray>なし"
+  core-war-already-active: "<#FF6B6B>⚠ <gray>既に戦争が進行中です。"
+  core-war-not-running: "<#FF6B6B>⚠ <gray>進行中の戦争はありません。"
+  core-war-overtime-running: "<#FF6B6B>⚠ <gray>延長戦が進行中です。 <dark_gray>· /noiradmin war forcestop"
+  core-location-format: "<white><x><dark_gray>, <white><y><dark_gray>, <white><z>"
+  war-started: "<#FF6B6B>⚔ <white>戦争が始まりました！ <gray>コアを攻撃できます。"
+  war-stopped: "<#67D5E8>⚔ <white>戦争が終了しました。 <gray>コアを攻撃できなくなりました。"
+  war-start-title: "<#FF6B6B>⚔ 戦争開始"
+  war-start-subtitle: "<white>コアを攻撃できます。"
+  war-stop-title: "<#67D5E8>⚔ 戦争終了"
+  war-stop-subtitle: "<white>コアを攻撃できなくなりました。"
+  war-overtime: "<#FF6B6B>⚔ <white>延長戦に突入！ <gray>交戦中のコアがあるため戦争が続きます。"
+  war-overtime-title: "<#FF6B6B>⚔ 延長戦"
+  war-overtime-subtitle: "<white>交戦が終わるまで戦争が続きます。"
+  nation-capture-title: "<#7EE081>⚔ コア占領"
+  nation-capture-subtitle: "<#F4C95D><name><white> コアを占領しました。"
+  enemy-capture-title: "<#FF6B6B>⚔ コア喪失"
+  enemy-capture-subtitle: "<#F4C95D><name><white> コアを <#67D5E8><owner><white> に奪われました。"
+  broadcast-capture: "<#F4C95D>⚔ <#67D5E8><attacker><gray> が <#F4C95D><name><gray> コアを占領しました。 <dark_gray>· <owner> ← <prev>"
+  bossbar-title: "<#F4C95D>⚔ <name> <#67D5E8><owner> <white><hp><dark_gray>/<max-hp>"
+  combat-tag-actionbar: "<#FF6B6B>⚔ <gray>戦闘中 <white><seconds>秒"
+  combat-tag-expired: "<#7EE081>✔ <gray>戦闘タグが解除されました。"
+  combat-logout-death: "<#FF6B6B>⚔ <#67D5E8><player><gray> が戦闘中にログアウトし死亡扱いになりました。"
+  bypass-cooldown: "<#F4C95D>▶ <gray>クールタイムが <white><remaining><gray> 残っていますが、無視権限で実行します。"
+  bypass-combat-tag: "<#F4C95D>▶ <gray>戦闘タグが <white><seconds>秒<gray> 残っていますが、無視権限で実行します。"
+  bypass-zone-stealth: "<#F4C95D>▶ <#F4C95D><name><gray> コアの区域に入りました。 <dark_gray>· 管理者権限のため侵入通知は送られません"
+  bypass-nationchest-nation: "<#F4C95D>▶ <gray>管理者権限で <#67D5E8><nation><gray> 国家の倉庫を開きます。"
+  bypass-nationchest-in-use: "<#F4C95D>▶ <#67D5E8><viewers><gray> が使用中の倉庫に同時接続しました。 <dark_gray>· 同時編集でアイテムが失われる可能性"
+  nation-help: |-
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+    <#F4C95D>⚔ <white>国家管理 <dark_gray>· <gray>/nation <コマンド>
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+    <#F4C95D> create <dark_gray>· <white><名前>          <gray>国家を作成
+    <#F4C95D> invite <dark_gray>· <white><プレイヤー>    <gray>国家に招待 <dark_gray>(副国家長以上)
+    <#F4C95D> uninvite <dark_gray>· <white><プレイヤー>  <gray>招待を取り消す <dark_gray>(副国家長以上)
+    <#F4C95D> accept                       <gray>招待を承諾
+    <#F4C95D> leave                        <gray>国家から脱退
+    <#F4C95D> kick <dark_gray>· <white><プレイヤー>      <gray>国家から追放 <dark_gray>(副国家長以上)
+    <#F4C95D> promote <dark_gray>· <white><プレイヤー>   <gray>副国家長へ昇格 <dark_gray>(国家長)
+    <#F4C95D> demote <dark_gray>· <white><プレイヤー>    <gray>国家員へ降格 <dark_gray>(国家長)
+    <#F4C95D> teleport <dark_gray>· <white><番号>        <gray>国家テレポートを使用
+    <#F4C95D> setteleport <dark_gray>· <white><番号>     <gray>テレポート地点を設定 <dark_gray>(副国家長以上)
+    <#F4C95D> chat <dark_gray>· <white>[メッセージ]      <gray>国家チャット切替または一回送信
+    <#F4C95D> chest <dark_gray>· <white><番号>          <gray>国家共用倉庫を開く
+    <#F4C95D> disband                      <gray>国家を解体 <dark_gray>(国家長)
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+  nation-create-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/nation create <名前>"
+  nation-invite-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/nation invite <プレイヤー>"
+  nation-uninvite-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/nation uninvite <プレイヤー>"
+  nation-kick-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/nation kick <プレイヤー>"
+  nation-promote-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/nation promote <プレイヤー>"
+  nation-demote-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/nation demote <プレイヤー>"
+  nation-teleport-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/nation teleport <番号><gray> (1～<max>)"
+  nation-setteleport-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/nation setteleport <番号><gray> (1～<max>)"
+  nation-already-on-nation: "<#FF6B6B>⚠ <gray>既に国家に所属しています。"
+  nation-not-on-nation: "<#FF6B6B>⚠ <gray>国家に所属していません。 <dark_gray>· /nation create"
+  nation-invalid-name: "<#FF6B6B>⚠ <gray>国家名は <white><max>文字<gray> 以内で、使用できない文字が含まれています。"
+  nation-name-taken: "<#FF6B6B>⚠ <#67D5E8><name><gray> 国家は既に存在します。"
+  nation-name-blacklisted: "<#FF6B6B>⚠ <gray>使用できない国家名です。"
+  nation-full: "<#FF6B6B>⚠ <gray>国家の定員がいっぱいです。 <dark_gray>· 最大 <max>人"
+  nation-create-success: "<#7EE081>✔ <#67D5E8><name><gray> 国家を作成しました。"
+  nation-create-cooldown: "<#F4C95D>⌛ <gray>国家作成のクールタイムは残り <white><remaining><gray> です。"
+  nation-not-leader: "<#FF6B6B>⚠ <gray>国家長のみ使用できます。"
+  nation-not-coleader: "<#FF6B6B>⚠ <gray>副国家長以上のみ使用できます。"
+  nation-player-not-found: "<#FF6B6B>⚠ <#67D5E8><player><gray> が見つかりません。"
+  nation-invite-already-member: "<#FF6B6B>⚠ <#67D5E8><player><gray> は既に国家に所属しています。"
+  nation-invite-success: "<#7EE081>✔ <#67D5E8><player><gray> を国家に招待しました。"
+  nation-invite-received: "<#F4C95D>▶ <#67D5E8><nation><gray> 国家から招待が届きました。 <dark_gray>· /nation accept"
+  nation-invite-none: "<#FF6B6B>⚠ <gray>招待がないか期限切れです。"
+  nation-invite-none-from: "<#FF6B6B>⚠ <#67D5E8><nation><gray> からの招待がないか期限切れです。"
+  nation-invite-choose: "<#F4C95D>▶ <gray>複数の国家から招待があります: <#67D5E8><nations><gray> <dark_gray>· /nation accept (国家名)"
+  nation-invite-cooldown: "<#F4C95D>⌛ <#67D5E8><player><gray> への招待クールタイムは残り <white><remaining><gray> です。"
+  nation-uninvite-success: "<#7EE081>✔ <#67D5E8><player><gray> への招待を取り消しました。"
+  nation-uninvite-none: "<#FF6B6B>⚠ <#67D5E8><player><gray> への招待はありません。"
+  nation-join-success: "<#7EE081>✔ <#67D5E8><nation><gray> 国家に加入しました。"
+  nation-join-broadcast: "<#7EE081>✔ <#67D5E8><player><gray> が国家に加入しました。"
+  nation-rejoin-cooldown: "<#F4C95D>⌛ <gray>国家加入のクールタイムは残り <white><remaining><gray> です。"
+  nation-leave-success: "<#F4C95D>▶ <gray>国家から脱退しました。"
+  nation-leave-broadcast: "<#F4C95D>▶ <#67D5E8><player><gray> が国家から脱退しました。"
+  nation-leader-cannot-leave: "<#FF6B6B>⚠ <gray>国家長は脱退できません。 <dark_gray>· /nation disband"
+  nation-member-not-found: "<#FF6B6B>⚠ <#67D5E8><player><gray> は自国の所属ではありません。"
+  nation-cannot-target-self: "<#FF6B6B>⚠ <gray>自分自身には使用できません。"
+  nation-kick-denied: "<#FF6B6B>⚠ <gray>副国家長は国家員のみ追放できます。"
+  nation-kick-success: "<#7EE081>✔ <#67D5E8><player><gray> を国家から追放しました。"
+  nation-kick-broadcast: "<#F4C95D>▶ <#67D5E8><player><gray> が国家から追放されました。"
+  nation-kicked: "<#FF6B6B>⚠ <#67D5E8><nation><gray> 国家から追放されました。"
+  nation-promote-success: "<#7EE081>✔ <#67D5E8><player><gray> を副国家長へ昇格させました。"
+  nation-promoted: "<#7EE081>✔ <gray>副国家長へ昇格しました。"
+  nation-promote-invalid: "<#FF6B6B>⚠ <#67D5E8><player><gray> は昇格できない役職です。"
+  nation-demote-success: "<#7EE081>✔ <#67D5E8><player><gray> を国家員へ降格させました。"
+  nation-demoted: "<#F4C95D>▶ <gray>国家員へ降格しました。"
+  nation-demote-invalid: "<#FF6B6B>⚠ <#67D5E8><player><gray> は降格できない役職です。"
+  nation-disband-success: "<#7EE081>✔ <#67D5E8><name><gray> 国家を解体しました。"
+  nation-disband-broadcast: "<#F4C95D>▶ <#67D5E8><name><gray> 国家が解体されました。"
+  nation-teleport-invalid-slot: "<#FF6B6B>⚠ <gray>テレポート番号は <white>1<gray>～<white><max><gray> です。"
+  nation-teleport-not-set: "<#FF6B6B>⚠ <gray>国家テレポート <white><number>番<gray> 地点が設定されていません。"
+  nation-teleport-success: "<#7EE081>✔ <gray>国家テレポート <white><number>番<gray> 地点へ移動しました。"
+  nation-teleport-failed: "<#FF6B6B>⚠ <gray>国家テレポート <white><number>番<gray> 地点へ移動できませんでした。少し待ってください。"
+  nation-teleport-cooldown: "<#F4C95D>⌛ <gray>国家テレポート <white><number>番<gray> のクールタイムは残り <white><remaining><gray> です。"
+  nation-setteleport-success: "<#7EE081>✔ <gray>国家テレポート <white><number>番<gray> 地点を設定しました。 <dark_gray>· <location>"
+  nation-setteleport-cooldown: "<#F4C95D>⌛ <gray>テレポート地点設定のクールタイムは残り <white><remaining><gray> です。"
+  nation-chat-enabled: "<#7EE081>✔ <gray>チャットを <#67D5E8>国家チャット<gray> に切り替えました。"
+  nation-chat-disabled: "<#F4C95D>▶ <gray>チャットを <white>全体チャット<gray> に切り替えました。"
+  nation-chat-format: "<#67D5E8>[国家] <player> <dark_gray>» <white><message>"
+  nation-chat-name-leader: "<#F4C95D><player>"
+  nation-chat-name-coleader: "<#7EE081><player>"
+  nation-chat-name-member: "<white><player>"
+  nation-chat-spy-format: "<dark_gray>[<gray>監視<dark_gray>·<#67D5E8><nation><dark_gray>] <player> <dark_gray>» <gray><message>"
+  nation-chat-spy-enabled: "<#7EE081>✔ <gray>国家チャット監視をオンにしました。"
+  nation-chat-spy-disabled: "<#F4C95D>▶ <gray>国家チャット監視をオフにしました。"
+  nation-role-leader: 国家長
+  nation-role-coleader: 副国家長
+  nation-role-member: 国家員
+core-menu:
+  title: "<#F4C95D>⚔ <white>コア状況 <dark_gray>• <gray><page>/<pages>"
+  unknown-world: 不明
+  no-owner: 未占領
+  none: なし
+  background-item:
+    display-name: " "
+    lore: []
+  core-item:
+    status:
+      owned: "<#7EE081>自国が占領 <dark_gray>• <#7EE081>移動可能"
+      enemy: "<#FF6B6B>他国が占領 <dark_gray>• <#FF6B6B>移動不可"
+      unclaimed: "<gray>未占領 <dark_gray>• <gray>移動不可"
+    display-name: "<#F4C95D>⚔ <white><name>"
+    lore:
+    - ''
+    - "<gray>ID        <white><id>"
+    - "<gray>所有国家  <#67D5E8><owner>"
+    - "<gray>体力      <white><hp><dark_gray>/<max-hp>"
+    - "<gray>敵の人数  <#FF6B6B><enemies><gray>人"
+    - "<gray>バフ      <#7EE081><buffs>"
+    - "<gray>位置      <white><x><dark_gray>, <white><y><dark_gray>, <white><z>"
+  empty-item:
+    display-name: "<#FF6B6B>登録されたコアはありません"
+    lore:
+    - "<gray>管理者がコアを登録するとここに表示されます。"
+  navigation:
+    previous:
+      display-name: "<#F4C95D>← <white>前のページ"
+      lore:
+      - "<dark_gray>クリックして移動"
+    indicator:
+      display-name: "<#F4C95D><page> <dark_gray>/ <gray><pages> ページ"
+      lore:
+      - "<gray>コア所有状況"
+    next:
+      display-name: "<white>次のページ <#F4C95D>→"
+      lore:
+      - "<dark_gray>クリックして移動"
+    back:
+      display-name: "<#F4C95D>← <white>メインメニュー"
+      lore:
+      - "<dark_gray>クリックして戻る"
+main-menu:
+  main:
+    title: "<gray><u>ᴍᴀɪɴ ᴍᴇɴᴜ</u>"
+    background:
+      display-name: " "
+      lore: []
+    items:
+      personal:
+        display-name: "<#7FDBDA><b>個人メニュー</b>"
+        lore:
+        - "<gray>個人設定を管理します。"
+        - ''
+        - "<#F4C95D>▶ クリックして開く"
+      core:
+        display-name: "<#FFE59D><b>コアメニュー</b>"
+        lore:
+        - "<gray>コアの占領状況と移動地点を確認します。"
+        - ''
+        - "<#F4C95D>▶ クリックして開く"
+      nation:
+        display-name: "<#FFB6C9><b>国家メニュー</b>"
+        lore:
+        - "<gray>国家施設と設定を管理します。"
+        - "<gray>所属国家  <#67D5E8><nation>"
+        - ''
+        - "<#F4C95D>▶ クリックして開く"
+  personal:
+    title: "<gray><u>ᴘᴇʀsᴏɴᴀʟ ᴍᴇɴᴜ</u>"
+    background:
+      display-name: " "
+      lore: []
+    items:
+      kill-message:
+        available:
+          display-name: "<#FF6B6B><b>キルメッセージ選択</b>"
+          lore:
+          - "<gray>キル時に表示するメッセージを選びます。"
+          - "<#F4C95D>PROランク支援者特典"
+          - ''
+          - "<#F4C95D>▶ クリックして選択"
+        unavailable:
+          display-name: "<dark_gray><b>キルメッセージ選択</b>"
+          lore:
+          - "<gray>PROランク支援者特典です。"
+          - ''
+          - "<#FF6B6B>準備中の機能です"
+      chat-color:
+        available:
+          display-name: "<#67D5E8><b>チャット色選択</b>"
+          lore:
+          - "<gray>チャットに使う色を選びます。"
+          - "<#F4C95D>PROランク支援者特典"
+          - ''
+          - "<#F4C95D>▶ クリックして選択"
+        unavailable:
+          display-name: "<dark_gray><b>チャット色選択</b>"
+          lore:
+          - "<gray>PROランク支援者特典です。"
+          - ''
+          - "<#FF6B6B>準備中の機能です"
+      suffix:
+        available:
+          display-name: "<#D7A9FF><b>称号設定</b>"
+          lore:
+          - "<gray>名前の前に表示する称号を選びます。"
+          - "<#F4C95D>PRO+ランク支援者特典"
+          - ''
+          - "<#F4C95D>▶ クリックして選択"
+        unavailable:
+          display-name: "<dark_gray><b>称号設定</b>"
+          lore:
+          - "<gray>PRO+ランク支援者特典です。"
+          - ''
+          - "<#FF6B6B>準備中の機能です"
+      back:
+        display-name: "<#F4C95D>← <white>メインメニュー"
+        lore:
+        - "<dark_gray>クリックして戻る"
+  nation:
+    title: "<gray><u>ɴᴀᴛɪᴏɴ ᴍᴇɴᴜ</u>"
+    background:
+      display-name: " "
+      lore: []
+    items:
+      chest:
+        display-name: "<#F4C95D><b>国家倉庫 <number></b>"
+        lore:
+        - "<gray>国家員が共有する倉庫です。"
+        - ''
+        - "<#F4C95D>▶ クリックして開く"
+      teleport:
+        available:
+          display-name: "<#67D5E8><b>国家テレポート <number></b>"
+          lore:
+          - "<gray><number>番地点へ移動します。"
+          - ''
+          - "<#F4C95D>▶ クリックして移動"
+        unavailable:
+          display-name: "<dark_gray><b>国家テレポート <number></b>"
+          lore:
+          - "<gray><number>番地点が設定されていません。"
+          - ''
+          - "<#FF6B6B>移動先なし"
+      color:
+        available:
+          display-name: "<#FFB6C9><b>国家色設定</b>"
+          lore:
+          - "<gray>現在の色  <nation-color><color-name>"
+          - "<gray>副国家長以上のみ変更できます。"
+          - ''
+          - "<#F4C95D>▶ クリックして設定"
+        unavailable:
+          display-name: "<dark_gray><b>国家色設定</b>"
+          lore:
+          - "<gray>副国家長以上のみ変更できます。"
+          - ''
+          - "<#FF6B6B>権限なし"
+      back:
+        display-name: "<#F4C95D>← <white>メインメニュー"
+        lore:
+        - "<dark_gray>クリックして戻る"
+  nation-color:
+    title: "<gray><u>ɴᴀᴛɪᴏɴ ᴄᴏʟᴏʀ</u>"
+    background:
+      display-name: " "
+      lore: []
+    color-item:
+      display-name: "<nation-color><b><name></b>"
+      lore:
+      - "<gray>国家色を <nation-color><name><gray> に設定します。"
+      - ''
+      - "<#F4C95D>▶ クリックして適用"
+    colors:
+      black:
+        name: 黒
+      dark_blue:
+        name: 濃い青
+      dark_green:
+        name: 濃い緑
+      dark_aqua:
+        name: 濃い水色
+      dark_red:
+        name: 濃い赤
+      dark_purple:
+        name: 濃い紫
+      gold:
+        name: 金色
+      gray:
+        name: 灰色
+      dark_gray:
+        name: 濃い灰色
+      blue:
+        name: 青
+      green:
+        name: 緑
+      aqua:
+        name: 水色
+      red:
+        name: 赤
+      light_purple:
+        name: ピンク
+      yellow:
+        name: 黄色
+      white:
+        name: 白
+    items:
+      reset:
+        display-name: "<white><b>標準色に戻す</b>"
+        lore:
+        - "<gray>国家色を標準の灰色に戻します。"
+        - ''
+        - "<#F4C95D>▶ クリックして初期化"
+      back:
+        display-name: "<#F4C95D>← <white>国家メニュー"
+        lore:
+        - "<dark_gray>クリックして戻る"
+  messages:
+    no-permission: "<#FF6B6B>⚠ <gray>この機能を使う権限がありません。"
+    no-nation: "<#FF6B6B>⚠ <gray>国家に所属していません。 <dark_gray>· /nation create"
+    destination-unset: "<#FF6B6B>⚠ <gray>この移動先は設定されていません。"
+    integration-unavailable: "<#FF6B6B>⚠ <gray>準備中の機能です。"
+    color-change-failed: "<#FF6B6B>⚠ <gray>国家色を変更できませんでした。"
+  labels:
+    no-nation: 無所属

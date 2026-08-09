@@ -1,0 +1,506 @@
+# ============================================================
+#  Noir English language file
+# ============================================================
+#  - message.* is chat and commands, core-menu.* is the core menu,
+#    main-menu.* is the main menu.
+#  - Missing keys fall back to the translation bundled with the plugin, then to English.
+#  - Text uses MiniMessage tags (<gray>, <#RRGGBB>, <b>...), and values are
+#    filled in where tags such as <name> appear.
+#
+#  Color rules
+#  - The leading symbol tells the situation : ⚠ <#FF6B6B> error / ✔ <#7EE081> success / ⌛ <#F4C95D> waiting / ▶ <#F4C95D> notice
+#  - ⚔ is for wars and cores; pick the color to match : start <#FF6B6B> · end <#67D5E8> · neutral <#F4C95D> · captured <#7EE081>
+#  - Body <gray> · values <white> · core names <#F4C95D> · players and nations <#67D5E8> · hints <dark_gray>
+# ============================================================
+message:
+  label-none: None
+  label-unclaimed: Unclaimed
+  time-day: "<value>d"
+  time-hour: "<value>h"
+  time-minute: "<value>m"
+  time-second: "<value>s"
+  own-nation-attack: "<#FF6B6B>⚠ <gray>You cannot attack your own nation's core."
+  no-nation-attack: "<#FF6B6B>⚠ <gray>You do not belong to a nation. <dark_gray>· /nation create"
+  capture-protected: "<#F4C95D>⌛ <gray>This core is protected right after capture."
+  war-not-active: "<#FF6B6B>⚔ <gray>The war is not active right now."
+  core-under-attack: "<#FF6B6B>⚔ <#F4C95D><name><gray> core is under attack!"
+  core-hp-alert: "<#FF6B6B>⚔ <#F4C95D><name><gray> core health dropped below <white><percent>%<gray>. <dark_gray>(<hp>/<max-hp>)"
+  zone-entered: "<#FF6B6B>⚠ <gray>You entered the <#F4C95D><name><gray> core zone."
+  zone-intrusion: "<#FF6B6B>⚠ <#67D5E8><player><gray> entered the <#F4C95D><name><gray> core zone. <dark_gray>(<x>, <y>, <z>)"
+  zone-left: "<#F4C95D>▶ <gray>You left the <#F4C95D><name><gray> core zone."
+  zone-departed: "<#F4C95D>▶ <#67D5E8><player><gray> left the <#F4C95D><name><gray> core zone. <dark_gray>(<x>, <y>, <z>)"
+  zone-enemy-count: "<#FF6B6B>⚠ <white><count><gray> enemies are inside the <#F4C95D><name><gray> core zone."
+  nationchest-no-nation: "<#FF6B6B>⚠ <gray>You do not belong to a nation. <dark_gray>· /nation create"
+  nationchest-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/nationchest <number>"
+  nationchest-usage-admin: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/nationchest <number> [nation]"
+  nationchest-sub-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/nation chest <number>"
+  nationchest-sub-usage-admin: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/nation chest <number> [nation]"
+  nationchest-invalid-number: "<#FF6B6B>⚠ <gray>The chest number must be <white>1<gray> or higher."
+  nationchest-number-out-of-range: "<#FF6B6B>⚠ <gray>The chest number must be <white>1<gray>–<white><max><gray>."
+  nationchest-nation-changed: "<#FF6B6B>⚠ <gray>Your nation changed, so this chest is unavailable."
+  nationchest-not-enough-members: "<#FF6B6B>⚠ <gray>Your nation needs at least <white><min><gray> members."
+  nationchest-in-use: "<#F4C95D>⌛ <gray>Another player is using this chest. Try again shortly."
+  nationchest-nation-not-found: "<#FF6B6B>⚠ <gray>Nation <#67D5E8><nation><gray> was not found."
+  nationchest-storage-preparing: "<#F4C95D>⌛ <gray>The nation chest is being prepared."
+  nationchest-load-failed: "<#FF6B6B>⚠ <gray>The nation chest could not be opened. Try again shortly."
+  nationchest-title: "<#F4C95D>Nation Chest <dark_gray>• <white>#<number> <#67D5E8><nation>"
+  command-player-only: "<#FF6B6B>⚠ <gray>This can only be used in game."
+  command-no-permission: "<#FF6B6B>⚠ <gray>You do not have permission for this command."
+  command-not-initialized: "<#FF6B6B>⚠ <gray>The plugin has not finished initializing."
+  command-desc-nationchest: Opens the shared nation chest
+  command-desc-noiradmin: Noir administration commands
+  command-desc-coretp: Teleport to your nation's core destination
+  command-desc-coremenu: Core ownership overview GUI
+  command-desc-mainmenu: Main menu GUI
+  command-desc-nation: Nation management commands
+  dynmap-label-unclaimed: "<name> (Unclaimed)"
+  dynmap-label-owned: "<name> (Owned by <owner>)"
+  command-combat-tagged: "<#FF6B6B>⚔ <gray>You cannot use this while in combat. <dark_gray>(<seconds>s left)"
+  admin-help: |-
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+    <#F4C95D>⚔ <white>Noir Administration <dark_gray>· <gray>/noiradmin <command>
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+    <#F4C95D> create <dark_gray>· <white><id>                    <gray>Create a core
+    <#F4C95D> displayname <dark_gray>· <white><id> <name>        <gray>Change display name
+    <#F4C95D> addbuff <dark_gray>· <white><id> <preset>          <gray>Add a special buff
+    <#F4C95D> removebuff <dark_gray>· <white><id> <preset>       <gray>Remove a special buff
+    <#F4C95D> remove <dark_gray>· <white><name>                  <gray>Remove a core
+    <#F4C95D> info   <dark_gray>· <white><name>                  <gray>Show core details
+    <#F4C95D> list                                 <gray>List all cores
+    <#F4C95D> settp  <dark_gray>· <white><name>                  <gray>Set teleport point
+    <#F4C95D> tp     <dark_gray>· <white><name>                  <gray>Teleport immediately
+    <#F4C95D> setowner <dark_gray>· <white><name> <nation|none>  <gray>Change ownership
+    <#F4C95D> cooldown <dark_gray>· <white><set|clear|info>      <gray>Manage player cooldowns
+    <#F4C95D> combat <dark_gray>· <white><tag|untag|info>        <gray>Manage combat tags
+    <#F4C95D> nation <dark_gray>· <white><join|kick>             <gray>Force nation join/kick
+    <#F4C95D> chatspy                              <gray>Toggle nation chat spy
+    <#F4C95D> reload                               <gray>Reload settings
+    <#F4C95D> war    <dark_gray>· <white><start|stop|forcestop>  <gray>Manage the war
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+  core-reload-success: "<#7EE081>✔ <gray>Settings and messages reloaded."
+  core-reload-failed: "<#FF6B6B>⚠ <gray>Reload failed. <dark_gray>· <reason>"
+  core-create-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/noiradmin create <id>"
+  core-invalid-name: "<#FF6B6B>⚠ <gray>The ID must be <white>1–32<gray> letters or digits."
+  core-invalid-display-name: "<#FF6B6B>⚠ <gray>The display name must be <white>1–64<gray> characters."
+  core-displayname-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/noiradmin displayname <id> <name>"
+  core-displayname-success: "<#7EE081>✔ <gray>Renamed core <dark_gray><id><gray> to <#F4C95D><name><gray>."
+  core-addbuff-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/noiradmin addbuff <id> <preset>"
+  core-removebuff-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/noiradmin removebuff <id> <preset>"
+  core-buff-preset-not-found: "<#FF6B6B>⚠ <gray>Buff preset <white><preset><gray> was not found. <dark_gray>· <available>"
+  core-addbuff-already: "<#FF6B6B>⚠ <#F4C95D><core><gray> already has the <white><preset><gray> buff."
+  core-addbuff-success: "<#7EE081>✔ <gray>Added the <white><preset><gray> buff to <#F4C95D><core><gray>."
+  core-removebuff-missing: "<#FF6B6B>⚠ <#F4C95D><core><gray> does not have the <white><preset><gray> buff."
+  core-removebuff-success: "<#7EE081>✔ <gray>Removed the <white><preset><gray> buff from <#F4C95D><core><gray>."
+  core-remove-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/noiradmin remove <name>"
+  core-info-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/noiradmin info <name>"
+  core-settp-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/noiradmin settp <name>"
+  core-admin-teleport-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/noiradmin tp <name>"
+  core-owner-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/noiradmin setowner <name> <nation|none>"
+  core-war-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/noiradmin war <start|stop|forcestop>"
+  command-player-not-found: "<#FF6B6B>⚠ <gray>Player <#67D5E8><player><gray> was not found."
+  admin-cooldown-usage: |-
+    <#F4C95D>▶ <gray>Usage <dark_gray>· <white>/noiradmin cooldown <command>
+    <#F4C95D> set   <dark_gray>· <white><player> <cooldown id> <duration(30s·10m·1h·1d)>
+    <#F4C95D> clear <dark_gray>· <white><player> <cooldown id|all>
+    <#F4C95D> info  <dark_gray>· <white><player> <cooldown id>
+  admin-cooldown-invalid-duration: "<#FF6B6B>⚠ <gray>Invalid duration format. <dark_gray>· 30s · 10m · 1h · 1d · seconds"
+  admin-cooldown-set-success: "<#7EE081>✔ <gray>Set <#67D5E8><player><gray>'s <white><id><gray> cooldown to <white><duration><gray>."
+  admin-cooldown-clear-success: "<#7EE081>✔ <gray>Cleared <#67D5E8><player><gray>'s <white><id><gray> cooldown."
+  admin-cooldown-clear-all-success: "<#7EE081>✔ <gray>Cleared all <white><count><gray> cooldowns of <#67D5E8><player><gray>."
+  admin-cooldown-none: "<#FF6B6B>⚠ <#67D5E8><player><gray> has no <white><id><gray> cooldown."
+  admin-cooldown-info: "<#F4C95D>⌛ <#67D5E8><player><gray>'s <white><id><gray> cooldown has <white><remaining><gray> left."
+  admin-cooldown-bypassed: "<#F4C95D>▶ <#67D5E8><player><gray> bypasses cooldowns, so none was applied."
+  admin-combat-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/noiradmin combat <tag|untag|info> <player> [seconds]"
+  admin-combat-tag-success: "<#7EE081>✔ <gray>Combat tagged <#67D5E8><player><gray> for <white><seconds>s<gray>."
+  admin-combat-untag-success: "<#7EE081>✔ <gray>Removed <#67D5E8><player><gray>'s combat tag."
+  admin-combat-not-tagged: "<#FF6B6B>⚠ <#67D5E8><player><gray> is not combat tagged."
+  admin-combat-info: "<#FF6B6B>⚔ <#67D5E8><player><gray>'s combat tag has <white><seconds>s<gray> left."
+  admin-nation-usage: |-
+    <#F4C95D>▶ <gray>Usage <dark_gray>· <white>/noiradmin nation <command>
+    <#F4C95D> join <dark_gray>· <white><nation> <player>  <gray>Force-join a nation <dark_gray>(online only)
+    <#F4C95D> kick <dark_gray>· <white><player>           <gray>Kick from their nation
+  admin-nation-join-success: "<#7EE081>✔ <gray>Added <#67D5E8><player><gray> to nation <#67D5E8><nation><gray>."
+  admin-nation-join-already: "<#FF6B6B>⚠ <#67D5E8><player><gray> already belongs to <#67D5E8><nation><gray>."
+  admin-nation-kick-success: "<#7EE081>✔ <gray>Kicked <#67D5E8><player><gray> from nation <#67D5E8><nation><gray>."
+  admin-nation-no-nation: "<#FF6B6B>⚠ <#67D5E8><player><gray> does not belong to a nation."
+  admin-nation-leader-blocked: "<#FF6B6B>⚠ <#67D5E8><player><gray> is a nation leader. <dark_gray>· disband or transfer first"
+  admin-nation-not-found: "<#FF6B6B>⚠ <gray>Nation <#67D5E8><nation><gray> was not found."
+  core-create-success: "<#7EE081>✔ <gray>Created core <#F4C95D><name><gray>. <dark_gray>· <id> · <location>"
+  core-remove-success: "<#7EE081>✔ <gray>Removed core <#F4C95D><name><gray>."
+  core-settp-success: "<#7EE081>✔ <gray>Set the teleport point for <#F4C95D><name><gray>. <dark_gray>· <location>"
+  core-owner-success: "<#7EE081>✔ <gray>Transferred <#F4C95D><name><gray> to nation <#67D5E8><owner><gray>."
+  core-owner-already: "<#FF6B6B>⚠ <#F4C95D><name><gray> is already owned by <#67D5E8><owner><gray>."
+  core-owner-clear-success: "<#7EE081>✔ <gray>Cleared the owner of <#F4C95D><name><gray>."
+  core-owner-already-unowned: "<#FF6B6B>⚠ <#F4C95D><name><gray> is already unowned."
+  core-owner-nation-not-found: "<#FF6B6B>⚠ <gray>Nation <#67D5E8><nation><gray> was not found."
+  core-duplicate-name: "<#FF6B6B>⚠ <gray>Core <#F4C95D><name><gray> already exists."
+  core-not-found: "<#FF6B6B>⚠ <gray>Core <#F4C95D><name><gray> was not found."
+  core-teleport-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/coretp <name>"
+  core-teleport-no-nation: "<#FF6B6B>⚠ <gray>You do not belong to a nation. <dark_gray>· /nation create"
+  core-teleport-not-owner: "<#FF6B6B>⚠ <#F4C95D><name><gray> is owned by <#67D5E8><owner><gray>."
+  core-teleport-not-set: "<#FF6B6B>⚠ <#F4C95D><name><gray> has no teleport point."
+  core-teleport-success: "<#7EE081>✔ <gray>Teleported to <#F4C95D><name><gray>."
+  core-teleport-failed: "<#FF6B6B>⚠ <gray>Could not teleport to <#F4C95D><name><gray>. Try again shortly."
+  core-teleport-cooldown: "<#F4C95D>⌛ <#F4C95D><name><gray> teleport cooldown has <white><remaining><gray> left."
+  teleport-warmup: "<#F4C95D>⌛ <gray>Teleporting in <white><seconds>s<gray>. <dark_gray>· moving or taking damage cancels it"
+  teleport-warmup-cancelled: "<#FF6B6B>⚠ <gray>Teleport cancelled."
+  teleport-warmup-already: "<#F4C95D>⌛ <gray>You are already preparing to teleport."
+  core-list-header: "<#F4C95D>⚔ <gray>Core List <white><count> <dark_gray>· <gray>War <war>"
+  core-war-status-active: "<#7EE081>Active"
+  core-war-status-waiting: "<dark_gray>Waiting"
+  core-list-empty: "<dark_gray>  └ <gray>No cores are registered."
+  core-list-entry: "<dark_gray>  ├ <#F4C95D><name> <dark_gray><id> <#67D5E8><owner> <white><hp><dark_gray>/<max-hp><protected>"
+  core-list-protected: " <#F4C95D>Protected"
+  core-info: |-
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+    <#F4C95D>⚔ <white><name>
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+    <gray>ID          <white><id>
+    <gray>Owner       <#67D5E8><owner>
+    <gray>Health      <bar> <white><hp><dark_gray>/<max-hp>
+    <gray>Protection  <protection>
+    <gray>Buffs       <white><buffs>
+    <gray>Location    <white><location>
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+  core-info-fortify: "<#F4C95D>▶ <gray>Fortified <dark_gray>· <gray>incoming damage reduced by <white><percent>%"
+  core-info-protected-active: "<#F4C95D>Protected"
+  core-info-protected-none: "<dark_gray>None"
+  core-war-already-active: "<#FF6B6B>⚠ <gray>A war is already active."
+  core-war-not-running: "<#FF6B6B>⚠ <gray>No war is currently active."
+  core-war-overtime-running: "<#FF6B6B>⚠ <gray>Overtime is in progress. <dark_gray>· /noiradmin war forcestop"
+  core-location-format: "<white><x><dark_gray>, <white><y><dark_gray>, <white><z>"
+  war-started: "<#FF6B6B>⚔ <white>The war has started! <gray>You can now attack cores."
+  war-stopped: "<#67D5E8>⚔ <white>The war has ended. <gray>You can no longer attack cores."
+  war-start-title: "<#FF6B6B>⚔ War Started"
+  war-start-subtitle: "<white>You can now attack cores."
+  war-stop-title: "<#67D5E8>⚔ War Ended"
+  war-stop-subtitle: "<white>You can no longer attack cores."
+  war-overtime: "<#FF6B6B>⚔ <white>Overtime! <gray>A core is still contested, so the war continues."
+  war-overtime-title: "<#FF6B6B>⚔ Overtime"
+  war-overtime-subtitle: "<white>The war continues until combat ends."
+  nation-capture-title: "<#7EE081>⚔ Core Captured"
+  nation-capture-subtitle: "<white>Your nation captured <#F4C95D><name><white>."
+  enemy-capture-title: "<#FF6B6B>⚔ Core Lost"
+  enemy-capture-subtitle: "<#67D5E8><owner><white> captured your <#F4C95D><name><white> core."
+  broadcast-capture: "<#F4C95D>⚔ <#67D5E8><attacker><gray> captured the <#F4C95D><name><gray> core. <dark_gray>· <owner> ← <prev>"
+  bossbar-title: "<#F4C95D>⚔ <name> <#67D5E8><owner> <white><hp><dark_gray>/<max-hp>"
+  combat-tag-actionbar: "<#FF6B6B>⚔ <gray>In combat <white><seconds>s"
+  combat-tag-expired: "<#7EE081>✔ <gray>You are no longer combat tagged."
+  combat-logout-death: "<#FF6B6B>⚔ <#67D5E8><player><gray> logged out during combat and was killed."
+  bypass-cooldown: "<#F4C95D>▶ <gray>A <white><remaining><gray> cooldown was running, but your bypass let it through."
+  bypass-combat-tag: "<#F4C95D>▶ <gray>Your combat tag has <white><seconds>s<gray> left, but your bypass let it through."
+  bypass-zone-stealth: "<#F4C95D>▶ <gray>You entered the <#F4C95D><name><gray> core zone. <dark_gray>· admin permission hides the alert from its owner"
+  bypass-nationchest-nation: "<#F4C95D>▶ <gray>Opening the <#67D5E8><nation><gray> nation chest with admin permission."
+  bypass-nationchest-in-use: "<#F4C95D>▶ <gray>Joined a chest already used by <#67D5E8><viewers><gray>. <dark_gray>· editing at once can lose items"
+  nation-help: |-
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+    <#F4C95D>⚔ <white>Nation Management <dark_gray>· <gray>/nation <command>
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+    <#F4C95D> create <dark_gray>· <white><name>          <gray>Create a nation
+    <#F4C95D> invite <dark_gray>· <white><player>        <gray>Invite a player <dark_gray>(vice leader+)
+    <#F4C95D> uninvite <dark_gray>· <white><player>      <gray>Cancel an invite <dark_gray>(vice leader+)
+    <#F4C95D> accept                       <gray>Accept a pending invite
+    <#F4C95D> leave                        <gray>Leave your nation
+    <#F4C95D> kick <dark_gray>· <white><player>          <gray>Kick a member <dark_gray>(vice leader+)
+    <#F4C95D> promote <dark_gray>· <white><player>       <gray>Promote to vice leader <dark_gray>(nation leader)
+    <#F4C95D> demote <dark_gray>· <white><player>        <gray>Demote to member <dark_gray>(nation leader)
+    <#F4C95D> teleport <dark_gray>· <white><number>      <gray>Use a nation teleport
+    <#F4C95D> setteleport <dark_gray>· <white><number>   <gray>Set a teleport point <dark_gray>(vice leader+)
+    <#F4C95D> chat <dark_gray>· <white>[message]         <gray>Toggle nation chat or send once
+    <#F4C95D> chest <dark_gray>· <white><number>         <gray>Open the shared nation chest
+    <#F4C95D> disband                      <gray>Disband the nation <dark_gray>(nation leader)
+    <dark_gray><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>
+  nation-create-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/nation create <name>"
+  nation-invite-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/nation invite <player>"
+  nation-uninvite-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/nation uninvite <player>"
+  nation-kick-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/nation kick <player>"
+  nation-promote-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/nation promote <player>"
+  nation-demote-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/nation demote <player>"
+  nation-teleport-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/nation teleport <number><gray> (1–<max>)"
+  nation-setteleport-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/nation setteleport <number><gray> (1–<max>)"
+  nation-already-on-nation: "<#FF6B6B>⚠ <gray>You already belong to a nation."
+  nation-not-on-nation: "<#FF6B6B>⚠ <gray>You do not belong to a nation. <dark_gray>· /nation create"
+  nation-invalid-name: "<#FF6B6B>⚠ <gray>The nation name must be at most <white><max><gray> characters and use only allowed letters."
+  nation-name-taken: "<#FF6B6B>⚠ <gray>Nation <#67D5E8><name><gray> already exists."
+  nation-name-blacklisted: "<#FF6B6B>⚠ <gray>That nation name is not allowed."
+  nation-full: "<#FF6B6B>⚠ <gray>The nation is full. <dark_gray>· max <max> members"
+  nation-create-success: "<#7EE081>✔ <gray>Created nation <#67D5E8><name><gray>."
+  nation-create-cooldown: "<#F4C95D>⌛ <gray>Nation creation cooldown has <white><remaining><gray> left."
+  nation-not-leader: "<#FF6B6B>⚠ <gray>Only the nation leader can use this."
+  nation-not-coleader: "<#FF6B6B>⚠ <gray>Only vice leaders and above can use this."
+  nation-player-not-found: "<#FF6B6B>⚠ <gray>Player <#67D5E8><player><gray> was not found."
+  nation-invite-already-member: "<#FF6B6B>⚠ <#67D5E8><player><gray> already belongs to a nation."
+  nation-invite-success: "<#7EE081>✔ <gray>Invited <#67D5E8><player><gray> to the nation."
+  nation-invite-received: "<#F4C95D>▶ <gray>Nation <#67D5E8><nation><gray> invited you. <dark_gray>· /nation accept"
+  nation-invite-none: "<#FF6B6B>⚠ <gray>You have no pending invite, or it expired."
+  nation-invite-none-from: "<#FF6B6B>⚠ <gray>No pending invite from <#67D5E8><nation><gray>, or it expired."
+  nation-invite-choose: "<#F4C95D>▶ <gray>Multiple nations invited you: <#67D5E8><nations><gray> <dark_gray>· /nation accept (name)"
+  nation-invite-cooldown: "<#F4C95D>⌛ <#67D5E8><player><gray> invite cooldown has <white><remaining><gray> left."
+  nation-uninvite-success: "<#7EE081>✔ <gray>Cancelled the invite sent to <#67D5E8><player><gray>."
+  nation-uninvite-none: "<#FF6B6B>⚠ <gray>There is no pending invite for <#67D5E8><player><gray>."
+  nation-join-success: "<#7EE081>✔ <gray>You joined nation <#67D5E8><nation><gray>."
+  nation-join-broadcast: "<#7EE081>✔ <#67D5E8><player><gray> joined the nation."
+  nation-rejoin-cooldown: "<#F4C95D>⌛ <gray>Nation join cooldown has <white><remaining><gray> left."
+  nation-leave-success: "<#F4C95D>▶ <gray>You left the nation."
+  nation-leave-broadcast: "<#F4C95D>▶ <#67D5E8><player><gray> left the nation."
+  nation-leader-cannot-leave: "<#FF6B6B>⚠ <gray>The nation leader cannot leave. <dark_gray>· /nation disband"
+  nation-member-not-found: "<#FF6B6B>⚠ <#67D5E8><player><gray> is not a member of your nation."
+  nation-cannot-target-self: "<#FF6B6B>⚠ <gray>You cannot use this on yourself."
+  nation-kick-denied: "<#FF6B6B>⚠ <gray>Vice leaders can only kick regular members."
+  nation-kick-success: "<#7EE081>✔ <gray>Kicked <#67D5E8><player><gray> from the nation."
+  nation-kick-broadcast: "<#F4C95D>▶ <#67D5E8><player><gray> was kicked from the nation."
+  nation-kicked: "<#FF6B6B>⚠ <gray>You were kicked from nation <#67D5E8><nation><gray>."
+  nation-promote-success: "<#7EE081>✔ <gray>Promoted <#67D5E8><player><gray> to vice leader."
+  nation-promoted: "<#7EE081>✔ <gray>You were promoted to vice leader."
+  nation-promote-invalid: "<#FF6B6B>⚠ <#67D5E8><player><gray> cannot be promoted."
+  nation-demote-success: "<#7EE081>✔ <gray>Demoted <#67D5E8><player><gray> to member."
+  nation-demoted: "<#F4C95D>▶ <gray>You were demoted to member."
+  nation-demote-invalid: "<#FF6B6B>⚠ <#67D5E8><player><gray> cannot be demoted."
+  nation-disband-success: "<#7EE081>✔ <gray>Disbanded nation <#67D5E8><name><gray>."
+  nation-disband-broadcast: "<#F4C95D>▶ <gray>Nation <#67D5E8><name><gray> was disbanded."
+  nation-teleport-invalid-slot: "<#FF6B6B>⚠ <gray>The teleport number must be <white>1<gray>–<white><max><gray>."
+  nation-teleport-not-set: "<#FF6B6B>⚠ <gray>Nation teleport <white><number><gray> has not been set."
+  nation-teleport-success: "<#7EE081>✔ <gray>Teleported to nation teleport <white><number><gray>."
+  nation-teleport-failed: "<#FF6B6B>⚠ <gray>Could not teleport to nation teleport <white><number><gray>. Try again shortly."
+  nation-teleport-cooldown: "<#F4C95D>⌛ <gray>Nation teleport <white><number><gray> cooldown has <white><remaining><gray> left."
+  nation-setteleport-success: "<#7EE081>✔ <gray>Set nation teleport <white><number><gray>. <dark_gray>· <location>"
+  nation-setteleport-cooldown: "<#F4C95D>⌛ <gray>Teleport point setup cooldown has <white><remaining><gray> left."
+  nation-chat-enabled: "<#7EE081>✔ <gray>Chat channel switched to <#67D5E8>nation chat<gray>."
+  nation-chat-disabled: "<#F4C95D>▶ <gray>Chat channel switched to <white>global chat<gray>."
+  nation-chat-format: "<#67D5E8>[Nation] <player> <dark_gray>» <white><message>"
+  nation-chat-name-leader: "<#F4C95D><player>"
+  nation-chat-name-coleader: "<#7EE081><player>"
+  nation-chat-name-member: "<white><player>"
+  nation-chat-spy-format: "<dark_gray>[<gray>Spy<dark_gray>·<#67D5E8><nation><dark_gray>] <player> <dark_gray>» <gray><message>"
+  nation-chat-spy-enabled: "<#7EE081>✔ <gray>Nation chat spy enabled."
+  nation-chat-spy-disabled: "<#F4C95D>▶ <gray>Nation chat spy disabled."
+  nation-role-leader: Nation Leader
+  nation-role-coleader: Vice Leader
+  nation-role-member: Member
+core-menu:
+  title: "<#F4C95D>⚔ <white>Core Status <dark_gray>• <gray><page>/<pages>"
+  unknown-world: Unknown
+  no-owner: Unclaimed
+  none: None
+  background-item:
+    display-name: " "
+    lore: []
+  core-item:
+    status:
+      owned: "<#7EE081>Owned by your nation <dark_gray>• <#7EE081>Teleport available"
+      enemy: "<#FF6B6B>Owned by another nation <dark_gray>• <#FF6B6B>Teleport locked"
+      unclaimed: "<gray>Unclaimed <dark_gray>• <gray>Teleport locked"
+    display-name: "<#F4C95D>⚔ <white><name>"
+    lore:
+    - ''
+    - "<gray>ID        <white><id>"
+    - "<gray>Owner     <#67D5E8><owner>"
+    - "<gray>Health    <white><hp><dark_gray>/<max-hp>"
+    - "<gray>Enemies   <#FF6B6B><enemies>"
+    - "<gray>Buffs     <#7EE081><buffs>"
+    - "<gray>Location  <white><x><dark_gray>, <white><y><dark_gray>, <white><z>"
+  empty-item:
+    display-name: "<#FF6B6B>No cores are registered"
+    lore:
+    - "<gray>Cores appear here once an administrator creates them."
+  navigation:
+    previous:
+      display-name: "<#F4C95D>← <white>Previous Page"
+      lore:
+      - "<dark_gray>Click to navigate"
+    indicator:
+      display-name: "<gray>Page <#F4C95D><page> <dark_gray>/ <gray><pages>"
+      lore:
+      - "<gray>Core ownership overview"
+    next:
+      display-name: "<white>Next Page <#F4C95D>→"
+      lore:
+      - "<dark_gray>Click to navigate"
+    back:
+      display-name: "<#F4C95D>← <white>Main Menu"
+      lore:
+      - "<dark_gray>Click to go back"
+main-menu:
+  main:
+    title: "<gray><u>ᴍᴀɪɴ ᴍᴇɴᴜ</u>"
+    background:
+      display-name: " "
+      lore: []
+    items:
+      personal:
+        display-name: "<#7FDBDA><b>Personal Menu</b>"
+        lore:
+        - "<gray>Manage your personal settings."
+        - ''
+        - "<#F4C95D>▶ Click to open"
+      core:
+        display-name: "<#FFE59D><b>Core Menu</b>"
+        lore:
+        - "<gray>View core ownership and teleport points."
+        - ''
+        - "<#F4C95D>▶ Click to open"
+      nation:
+        display-name: "<#FFB6C9><b>Nation Menu</b>"
+        lore:
+        - "<gray>Manage nation facilities and settings."
+        - "<gray>Nation  <#67D5E8><nation>"
+        - ''
+        - "<#F4C95D>▶ Click to open"
+  personal:
+    title: "<gray><u>ᴘᴇʀsᴏɴᴀʟ ᴍᴇɴᴜ</u>"
+    background:
+      display-name: " "
+      lore: []
+    items:
+      kill-message:
+        available:
+          display-name: "<#FF6B6B><b>Select Kill Message</b>"
+          lore:
+          - "<gray>Choose the message shown when you get a kill."
+          - "<#F4C95D>PRO rank supporter perk"
+          - ''
+          - "<#F4C95D>▶ Click to select"
+        unavailable:
+          display-name: "<dark_gray><b>Select Kill Message</b>"
+          lore:
+          - "<gray>This is a PRO rank supporter perk."
+          - ''
+          - "<#FF6B6B>Coming soon"
+      chat-color:
+        available:
+          display-name: "<#67D5E8><b>Select Chat Color</b>"
+          lore:
+          - "<gray>Choose the color used for your chat."
+          - "<#F4C95D>PRO rank supporter perk"
+          - ''
+          - "<#F4C95D>▶ Click to select"
+        unavailable:
+          display-name: "<dark_gray><b>Select Chat Color</b>"
+          lore:
+          - "<gray>This is a PRO rank supporter perk."
+          - ''
+          - "<#FF6B6B>Coming soon"
+      suffix:
+        available:
+          display-name: "<#D7A9FF><b>Set Title</b>"
+          lore:
+          - "<gray>Choose the title shown before your name."
+          - "<#F4C95D>PRO+ rank supporter perk"
+          - ''
+          - "<#F4C95D>▶ Click to select"
+        unavailable:
+          display-name: "<dark_gray><b>Set Title</b>"
+          lore:
+          - "<gray>This is a PRO+ rank supporter perk."
+          - ''
+          - "<#FF6B6B>Coming soon"
+      back:
+        display-name: "<#F4C95D>← <white>Main Menu"
+        lore:
+        - "<dark_gray>Click to go back"
+  nation:
+    title: "<gray><u>ɴᴀᴛɪᴏɴ ᴍᴇɴᴜ</u>"
+    background:
+      display-name: " "
+      lore: []
+    items:
+      chest:
+        display-name: "<#F4C95D><b>Nation Chest <number></b>"
+        lore:
+        - "<gray>Chest shared by nation members."
+        - ''
+        - "<#F4C95D>▶ Click to open"
+      teleport:
+        available:
+          display-name: "<#67D5E8><b>Nation Teleport <number></b>"
+          lore:
+          - "<gray>Teleport to point <number>."
+          - ''
+          - "<#F4C95D>▶ Click to teleport"
+        unavailable:
+          display-name: "<dark_gray><b>Nation Teleport <number></b>"
+          lore:
+          - "<gray>Point <number> has not been set."
+          - ''
+          - "<#FF6B6B>No destination"
+      color:
+        available:
+          display-name: "<#FFB6C9><b>Set Nation Color</b>"
+          lore:
+          - "<gray>Current color  <nation-color><color-name>"
+          - "<gray>Vice leaders and above can change it."
+          - ''
+          - "<#F4C95D>▶ Click to configure"
+        unavailable:
+          display-name: "<dark_gray><b>Set Nation Color</b>"
+          lore:
+          - "<gray>Vice leaders and above can change it."
+          - ''
+          - "<#FF6B6B>No permission"
+      back:
+        display-name: "<#F4C95D>← <white>Main Menu"
+        lore:
+        - "<dark_gray>Click to go back"
+  nation-color:
+    title: "<gray><u>ɴᴀᴛɪᴏɴ ᴄᴏʟᴏʀ</u>"
+    background:
+      display-name: " "
+      lore: []
+    color-item:
+      display-name: "<nation-color><b><name></b>"
+      lore:
+      - "<gray>Set the nation color to <nation-color><name><gray>."
+      - ''
+      - "<#F4C95D>▶ Click to apply"
+    colors:
+      black:
+        name: Black
+      dark_blue:
+        name: Dark Blue
+      dark_green:
+        name: Dark Green
+      dark_aqua:
+        name: Dark Aqua
+      dark_red:
+        name: Dark Red
+      dark_purple:
+        name: Dark Purple
+      gold:
+        name: Gold
+      gray:
+        name: Gray
+      dark_gray:
+        name: Dark Gray
+      blue:
+        name: Blue
+      green:
+        name: Green
+      aqua:
+        name: Aqua
+      red:
+        name: Red
+      light_purple:
+        name: Light Purple
+      yellow:
+        name: Yellow
+      white:
+        name: White
+    items:
+      reset:
+        display-name: "<white><b>Reset to Default Color</b>"
+        lore:
+        - "<gray>Reset the nation color to the default gray."
+        - ''
+        - "<#F4C95D>▶ Click to reset"
+      back:
+        display-name: "<#F4C95D>← <white>Nation Menu"
+        lore:
+        - "<dark_gray>Click to go back"
+  messages:
+    no-permission: "<#FF6B6B>⚠ <gray>You do not have permission for this feature."
+    no-nation: "<#FF6B6B>⚠ <gray>You do not belong to a nation. <dark_gray>· /nation create"
+    destination-unset: "<#FF6B6B>⚠ <gray>This destination has not been set."
+    integration-unavailable: "<#FF6B6B>⚠ <gray>This feature is coming soon."
+    color-change-failed: "<#FF6B6B>⚠ <gray>The nation color could not be changed."
+  labels:
+    no-nation: No nation
