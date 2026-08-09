@@ -73,6 +73,7 @@ message:
     <#F4C95D> cooldown <dark_gray>· <white><set|clear|info>      <gray>Manage player cooldowns
     <#F4C95D> combat <dark_gray>· <white><tag|untag|info>        <gray>Manage combat tags
     <#F4C95D> nation <dark_gray>· <white><join|kick>             <gray>Force nation join/kick
+    <#F4C95D> chestlog <dark_gray>· <white><nation> <chest> <page>    <gray>View nation chest log
     <#F4C95D> chatspy                              <gray>Toggle nation chat spy
     <#F4C95D> reload                               <gray>Reload settings
     <#F4C95D> war    <dark_gray>· <white><start|stop|forcestop>  <gray>Manage the war
@@ -125,6 +126,14 @@ message:
   admin-nation-no-nation: "<#FF6B6B>⚠ <#67D5E8><player><gray> does not belong to a nation."
   admin-nation-leader-blocked: "<#FF6B6B>⚠ <#67D5E8><player><gray> is a nation leader. <dark_gray>· disband or transfer first"
   admin-nation-not-found: "<#FF6B6B>⚠ <gray>Nation <#67D5E8><nation><gray> was not found."
+  admin-chestlog-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/noiradmin chestlog <nation> <chest> <page>"
+  admin-chestlog-disabled: "<#FF6B6B>⚠ <gray>Nation chest logging is disabled. <dark_gray>· set nationchest.log-retention-days in config.yml to 1 or higher, then restart the server"
+  admin-chestlog-failed: "<#FF6B6B>⚠ <gray>Failed to load the nation chest log. Try again shortly."
+  admin-chestlog-empty: "<#F4C95D>▶ <gray>No chest log entries for nation <#67D5E8><nation><gray>."
+  admin-chestlog-header: "<#F4C95D>▶ <gray>Chest <white>#<number><gray> log of <#67D5E8><nation> <dark_gray>· <gray>page <white><page>"
+  admin-chestlog-deposit: "<dark_gray><time> <#67D5E8><player> <#7EE081>put <white><item> ×<amount>"
+  admin-chestlog-withdraw: "<dark_gray><time> <#67D5E8><player> <#FF6B6B>took <white><item> ×<amount>"
+  admin-chestlog-more: "<dark_gray>Next page · /noiradmin chestlog <nation> <number> <page>"
   core-create-success: "<#7EE081>✔ <gray>Created core <#F4C95D><name><gray>. <dark_gray>· <id> · <location>"
   core-remove-success: "<#7EE081>✔ <gray>Removed core <#F4C95D><name><gray>."
   core-settp-success: "<#7EE081>✔ <gray>Set the teleport point for <#F4C95D><name><gray>. <dark_gray>· <location>"
@@ -259,7 +268,7 @@ message:
   nation-disband-success: "<#7EE081>✔ <gray>Disbanded nation <#67D5E8><name><gray>."
   nation-disband-broadcast: "<#F4C95D>▶ <gray>Nation <#67D5E8><name><gray> was disbanded."
   nation-teleport-invalid-slot: "<#FF6B6B>⚠ <gray>The teleport number must be <white>1<gray>–<white><max><gray>."
-  nation-teleport-not-set: "<#FF6B6B>⚠ <gray>Nation teleport <white><number><gray> has not been set."
+  nation-teleport-not-set: "<#FF6B6B>⚠ <gray>Nation teleport <white><number><gray> has not been set. <dark_gray>· /nation setteleport <number>"
   nation-teleport-success: "<#7EE081>✔ <gray>Teleported to nation teleport <white><number><gray>."
   nation-teleport-failed: "<#FF6B6B>⚠ <gray>Could not teleport to nation teleport <white><number><gray>. Try again shortly."
   nation-teleport-cooldown: "<#F4C95D>⌛ <gray>Nation teleport <white><number><gray> cooldown has <white><remaining><gray> left."
@@ -499,7 +508,7 @@ main-menu:
   messages:
     no-permission: "<#FF6B6B>⚠ <gray>You do not have permission for this feature."
     no-nation: "<#FF6B6B>⚠ <gray>You do not belong to a nation. <dark_gray>· /nation create"
-    destination-unset: "<#FF6B6B>⚠ <gray>This destination has not been set."
+    destination-unset: "<#FF6B6B>⚠ <gray>This destination has not been set. <dark_gray>· /nation setteleport"
     integration-unavailable: "<#FF6B6B>⚠ <gray>This feature is coming soon."
     color-change-failed: "<#FF6B6B>⚠ <gray>The nation color could not be changed."
   labels:

@@ -73,6 +73,7 @@ message:
     <#F4C95D> cooldown <dark_gray>· <white><set|clear|info> <gray>플레이어 쿨타임 관리
     <#F4C95D> combat <dark_gray>· <white><tag|untag|info>  <gray>전투 태그 관리
     <#F4C95D> nation <dark_gray>· <white><join|kick>       <gray>국가 강제 가입·추방
+    <#F4C95D> chestlog <dark_gray>· <white><국가> <번호> <페이지> <gray>국가창고 입출 기록 조회
     <#F4C95D> chatspy                      <gray>국가 채팅 감시 전환
     <#F4C95D> reload                       <gray>설정 다시 불러오기
     <#F4C95D> war    <dark_gray>· <white><start|stop|forcestop> <gray>전쟁 관리
@@ -125,6 +126,14 @@ message:
   admin-nation-no-nation: "<#FF6B6B>⚠ <#67D5E8><player><gray>은(는) 소속된 국가가 없습니다."
   admin-nation-leader-blocked: "<#FF6B6B>⚠ <#67D5E8><player><gray>은(는) 국가장입니다. <dark_gray>· 먼저 해체하거나 위임하세요"
   admin-nation-not-found: "<#FF6B6B>⚠ <#67D5E8><nation><gray> 국가를 찾을 수 없습니다."
+  admin-chestlog-usage: "<#F4C95D>▶ <gray>사용법 <dark_gray>· <white>/noiradmin chestlog <국가> <창고번호> <페이지>"
+  admin-chestlog-disabled: "<#FF6B6B>⚠ <gray>국가창고 기록이 꺼져 있습니다. <dark_gray>· config.yml 의 nationchest.log-retention-days 를 1 이상으로 바꾸고 서버를 재시작하세요"
+  admin-chestlog-failed: "<#FF6B6B>⚠ <gray>국가창고 기록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."
+  admin-chestlog-empty: "<#F4C95D>▶ <#67D5E8><nation><gray> 국가창고에 기록이 없습니다."
+  admin-chestlog-header: "<#F4C95D>▶ <#67D5E8><nation><gray> 국가창고 <white>#<number><gray> 기록 <dark_gray>· <white><page><gray>페이지"
+  admin-chestlog-deposit: "<dark_gray><time> <#67D5E8><player> <#7EE081>넣음 <white><item> ×<amount>"
+  admin-chestlog-withdraw: "<dark_gray><time> <#67D5E8><player> <#FF6B6B>뺌 <white><item> ×<amount>"
+  admin-chestlog-more: "<dark_gray>다음 페이지 · /noiradmin chestlog <nation> <number> <page>"
   core-create-success: "<#7EE081>✔ <#F4C95D><name><gray> 코어를 생성했습니다. <dark_gray>· <id> · <location>"
   core-remove-success: "<#7EE081>✔ <#F4C95D><name><gray> 코어를 제거했습니다."
   core-settp-success: "<#7EE081>✔ <#F4C95D><name><gray> 코어의 이동 지점을 설정했습니다. <dark_gray>· <location>"
@@ -259,7 +268,7 @@ message:
   nation-disband-success: "<#7EE081>✔ <#67D5E8><name><gray> 국가를 해체했습니다."
   nation-disband-broadcast: "<#F4C95D>▶ <#67D5E8><name><gray> 국가가 해체되었습니다."
   nation-teleport-invalid-slot: "<#FF6B6B>⚠ <gray>텔레포트 번호는 <white>1<gray>부터 <white><max><gray>까지입니다."
-  nation-teleport-not-set: "<#FF6B6B>⚠ <gray>국가 텔레포트 <white><number>번<gray> 지점이 설정되지 않았습니다."
+  nation-teleport-not-set: "<#FF6B6B>⚠ <gray>국가 텔레포트 <white><number>번<gray> 지점이 설정되지 않았습니다. <dark_gray>· /국가 텔레포트설정 <number>"
   nation-teleport-success: "<#7EE081>✔ <gray>국가 텔레포트 <white><number>번<gray> 지점으로 이동했습니다."
   nation-teleport-failed: "<#FF6B6B>⚠ <gray>국가 텔레포트 <white><number>번<gray> 지점으로 이동하지 못했습니다. 잠시 후 다시 시도해 주세요."
   nation-teleport-cooldown: "<#F4C95D>⌛ <gray>국가 텔레포트 <white><number>번<gray> 쿨타임이 <white><remaining><gray> 남았습니다."
@@ -499,7 +508,7 @@ main-menu:
   messages:
     no-permission: "<#FF6B6B>⚠ <gray>이 기능을 사용할 권한이 없습니다."
     no-nation: "<#FF6B6B>⚠ <gray>국가에 소속되어 있지 않습니다. <dark_gray>· /국가 생성"
-    destination-unset: "<#FF6B6B>⚠ <gray>이동 지점이 설정되지 않았습니다."
+    destination-unset: "<#FF6B6B>⚠ <gray>이동 지점이 설정되지 않았습니다. <dark_gray>· /국가 텔레포트설정"
     integration-unavailable: "<#FF6B6B>⚠ <gray>준비 중인 기능입니다."
     color-change-failed: "<#FF6B6B>⚠ <gray>국가 색상을 변경하지 못했습니다."
   labels:

@@ -73,6 +73,7 @@ message:
     <#F4C95D> cooldown <dark_gray>· <white><set|clear|info>      <gray>クールタイム管理
     <#F4C95D> combat <dark_gray>· <white><tag|untag|info>        <gray>戦闘タグ管理
     <#F4C95D> nation <dark_gray>· <white><join|kick>             <gray>国家へ強制加入・追放
+    <#F4C95D> chestlog <dark_gray>· <white><国家> <番号> <ページ>    <gray>国家倉庫の記録を表示
     <#F4C95D> chatspy                              <gray>国家チャット監視を切替
     <#F4C95D> reload                               <gray>設定を再読み込み
     <#F4C95D> war    <dark_gray>· <white><start|stop|forcestop>  <gray>戦争を管理
@@ -125,6 +126,14 @@ message:
   admin-nation-no-nation: "<#FF6B6B>⚠ <#67D5E8><player><gray> は国家に所属していません。"
   admin-nation-leader-blocked: "<#FF6B6B>⚠ <#67D5E8><player><gray> は国家長です。 <dark_gray>· 先に解体または委任してください"
   admin-nation-not-found: "<#FF6B6B>⚠ <#67D5E8><nation><gray> 国家が見つかりません。"
+  admin-chestlog-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin chestlog <国家> <倉庫番号> <ページ>"
+  admin-chestlog-disabled: "<#FF6B6B>⚠ <gray>国家倉庫の記録が無効です。 <dark_gray>· config.yml の nationchest.log-retention-days を1以上にしてサーバーを再起動してください"
+  admin-chestlog-failed: "<#FF6B6B>⚠ <gray>国家倉庫の記録を読み込めませんでした。しばらくして再試行してください。"
+  admin-chestlog-empty: "<#F4C95D>▶ <#67D5E8><nation><gray> 国家倉庫に記録がありません。"
+  admin-chestlog-header: "<#F4C95D>▶ <#67D5E8><nation><gray> 国家倉庫 <white>#<number><gray> の記録 <dark_gray>· <white><page><gray>ページ"
+  admin-chestlog-deposit: "<dark_gray><time> <#67D5E8><player> <#7EE081>入れた <white><item> ×<amount>"
+  admin-chestlog-withdraw: "<dark_gray><time> <#67D5E8><player> <#FF6B6B>取った <white><item> ×<amount>"
+  admin-chestlog-more: "<dark_gray>次のページ · /noiradmin chestlog <nation> <number> <page>"
   core-create-success: "<#7EE081>✔ <#F4C95D><name><gray> コアを作成しました。 <dark_gray>· <id> · <location>"
   core-remove-success: "<#7EE081>✔ <#F4C95D><name><gray> コアを削除しました。"
   core-settp-success: "<#7EE081>✔ <#F4C95D><name><gray> コアの移動地点を設定しました。 <dark_gray>· <location>"
@@ -259,7 +268,7 @@ message:
   nation-disband-success: "<#7EE081>✔ <#67D5E8><name><gray> 国家を解体しました。"
   nation-disband-broadcast: "<#F4C95D>▶ <#67D5E8><name><gray> 国家が解体されました。"
   nation-teleport-invalid-slot: "<#FF6B6B>⚠ <gray>テレポート番号は <white>1<gray>～<white><max><gray> です。"
-  nation-teleport-not-set: "<#FF6B6B>⚠ <gray>国家テレポート <white><number>番<gray> 地点が設定されていません。"
+  nation-teleport-not-set: "<#FF6B6B>⚠ <gray>国家テレポート <white><number>番<gray> 地点が設定されていません。 <dark_gray>· /nation setteleport <number>"
   nation-teleport-success: "<#7EE081>✔ <gray>国家テレポート <white><number>番<gray> 地点へ移動しました。"
   nation-teleport-failed: "<#FF6B6B>⚠ <gray>国家テレポート <white><number>番<gray> 地点へ移動できませんでした。少し待ってください。"
   nation-teleport-cooldown: "<#F4C95D>⌛ <gray>国家テレポート <white><number>番<gray> のクールタイムは残り <white><remaining><gray> です。"
@@ -499,7 +508,7 @@ main-menu:
   messages:
     no-permission: "<#FF6B6B>⚠ <gray>この機能を使う権限がありません。"
     no-nation: "<#FF6B6B>⚠ <gray>国家に所属していません。 <dark_gray>· /nation create"
-    destination-unset: "<#FF6B6B>⚠ <gray>この移動先は設定されていません。"
+    destination-unset: "<#FF6B6B>⚠ <gray>この移動先は設定されていません。 <dark_gray>· /nation setteleport"
     integration-unavailable: "<#FF6B6B>⚠ <gray>準備中の機能です。"
     color-change-failed: "<#FF6B6B>⚠ <gray>国家色を変更できませんでした。"
   labels:

@@ -44,6 +44,8 @@ A RoinWar-like core capture plugin by Yellim and Irochi (https://irochi.moe)
 ## 주요 기능
 
 - **코어 점령전** — 전쟁 시간에 코어를 공격해 빼앗습니다. 특수 코어를 가지면 국가원 전체에 버프가 붙습니다.
+- **막판 러시 방지** — 요새화(전쟁이 진행될수록 오래 지킨 코어가 단단해집니다)와 연장전이 기본으로 켜져 있습니다.
+  코어에는 무적 시간이 없어 연타가 그대로 쌓이므로 초당 타격 횟수도 제한합니다. (`config.yml` 의 `anti-rush`)
 - **국가** — 만들기, 초대, 역할(국가장·부국가장·국가원), 국가 색상, 텔레포트 지점
   (정원, 이름 규칙, 텔레포트 지점 개수는 `config.yml` 의 `nation` 에서 정합니다)
 - **국가 채팅** — 국가원끼리만 보이는 채널입니다. 관리자는 `chatspy` 로 들여다볼 수 있습니다.
@@ -93,12 +95,13 @@ A RoinWar-like core capture plugin by Yellim and Irochi (https://irochi.moe)
 | `cooldown set` · `clear` · `info` | 플레이어의 쿨타임을 보거나 조정합니다 |
 | `combat tag` · `untag` · `info` | 전투 태그를 걸거나 풉니다 |
 | `nation join` · `kick` | 플레이어를 국가에 강제로 넣거나 뺍니다 |
+| `chestlog <국가> <번호> <페이지>` | 국가창고에 누가 무엇을 넣고 뺐는지 창고별로 봅니다 |
 | `chatspy` | 국가 채팅 감시를 켜고 끕니다 |
 | `reload` | 설정 파일을 다시 읽습니다 |
 
-`war stop` 은 기본적으로 전쟁을 바로 끝냅니다.
-`config.yml` 에서 연장전(`overtime`)을 켜 두면, 최근에 공격받은 코어가 있을 때 종료를 미룹니다.
+연장전(`overtime`)은 기본으로 켜져 있어, 최근에 공격받은 코어가 있으면 `war stop` 이 종료를 미룹니다.
 연장전이 도는 동안에는 `war stop` 이 통하지 않으니, 당장 끝내야 하면 `war forcestop` 을 쓰세요.
+`config.yml` 에서 연장전을 꺼 두면 `war stop` 이 전쟁을 바로 끝냅니다.
 
 다른 국가의 창고를 열어 보려면 `/국가창고 <번호> <국가이름>` (또는 `/국가 창고 <번호> <국가이름>`) 입니다.
 
