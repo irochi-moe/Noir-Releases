@@ -1,0 +1,37 @@
+name: 기능 제안
+description: 플러그인에 더 넣고 싶은게 있나요?
+labels: [enhancement]
+body:
+    - type: input
+      attributes:
+          label: 마인크래프트 닉네임 (선택)
+          description: '게임 내용과 관련된 제안일 경우에만 적어주세요. 예시: Irochi_'
+      validations:
+          required: false
+    - type: dropdown
+      attributes:
+          label: 어느 쪽 이야기인가요?
+          options:
+              - 코어 · 전쟁
+              - 국가 · 국가원
+              - 국가 채팅
+              - 국가 공용 창고
+              - 전투 태그 · 아군 보호
+              - GUI (메인 메뉴 · 코어 메뉴)
+              - 명령어 · 권한
+              - 설정 파일 · 문구 (lang)
+              - 연동 (dynmap · PlaceholderAPI)
+              - 그 외
+      validations:
+          required: true
+    - type: textarea
+      attributes:
+          label: 어떤 기능을 넣고싶나요?
+      validations:
+          required: true
+    - type: textarea
+      attributes:
+          label: 넣어야 하는 이유를 설명해주세요!
+          description: 대략적으로도 괜찮아요. 지금은 어떻게 돌아가서 불편한지 적어주시면 좋아요.
+      validations:
+          required: true
