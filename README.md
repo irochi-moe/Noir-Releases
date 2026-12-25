@@ -1,6 +1,6 @@
 # Noir
 
-국가끼리 코어를 두고 싸우는 마인크래프트 점령전 플러그인입니다.
+국가끼리 코어를 두고 싸우는 마인크래프트 점령전 플러그인입니다. **유료 플러그인**이며, 아직 판매를 시작하지 않았습니다.
 
 [다운로드](https://github.com/irochi-moe/Noir-Releases/releases) · [위키](https://github.com/irochi-moe/Noir-Releases/wiki) · [문의](https://github.com/irochi-moe/Noir-Releases/issues)
 
@@ -27,6 +27,11 @@
 | 서버 | Paper 1.21.4 이상 |
 | Java | 21 이상 |
 | 선택 연동 | dynmap, PlaceholderAPI |
+
+## 구매와 라이선스
+
+Noir와 Noir-Addon은 모두 유료입니다. 가격과 구매 방법은 아직 정해지지 않았고, 라이선스와 서버 IP로 사용을 관리할 예정입니다.
+정해지는 내용은 [구매와 라이선스](https://github.com/irochi-moe/Noir-Releases/wiki/%EA%B5%AC%EB%A7%A4%EC%99%80-%EB%9D%BC%EC%9D%B4%EC%84%A0%EC%8A%A4)에서 안내합니다.
 
 ## 설치
 
