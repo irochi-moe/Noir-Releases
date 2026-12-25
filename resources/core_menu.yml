@@ -53,22 +53,27 @@ navigation:
 # 메뉴를 열고 넘기고 닫을 때, 그리고 쓸 수 없을 때 나는 소리입니다.
 sounds:
   open:
+    enabled: true
     sound: BLOCK_ENDER_CHEST_OPEN
     volume: 0.6
     pitch: 1.2
   page:
+    enabled: true
     sound: UI_BUTTON_CLICK
     volume: 0.7
     pitch: 1.1
   click:
+    enabled: true
     sound: UI_BUTTON_CLICK
     volume: 0.7
     pitch: 1.1
   close:
+    enabled: true
     sound: BLOCK_ENDER_CHEST_CLOSE
     volume: 0.6
     pitch: 1.0
   error:
+    enabled: true
     sound: ENTITY_VILLAGER_NO
     volume: 0.7
     pitch: 1.0

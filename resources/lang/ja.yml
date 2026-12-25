@@ -20,7 +20,6 @@ message:
   time-minute: "<value>分"
   time-second: "<value>秒"
   own-nation-attack: "<#FF6B6B>⚠ <gray>自国のコアは攻撃できません。"
-  no-nation-attack: "<#FF6B6B>⚠ <gray>国家に所属していません。 <dark_gray>· /nation create"
   capture-protected: "<#F4C95D>⌛ <gray>占領直後のため攻撃できません。"
   war-not-active: "<#FF6B6B>⚔ <gray>今は戦争時間ではありません。"
   core-under-attack: "<#FF6B6B>⚔ <#F4C95D><name><gray> コアが攻撃されています！"
@@ -30,7 +29,6 @@ message:
   zone-left: "<#F4C95D>▶ <#F4C95D><name><gray> コアの区域から出ました。"
   zone-departed: "<#F4C95D>▶ <#67D5E8><player><gray> がコア区域 <#F4C95D><name><gray> から出ました。 <dark_gray>(<x>, <y>, <z>)"
   zone-enemy-count: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアの区域に敵が <white><count>人<gray> います。"
-  nationchest-no-nation: "<#FF6B6B>⚠ <gray>国家に所属していません。 <dark_gray>· /nation create"
   nationchest-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/nationchest <番号>"
   nationchest-usage-admin: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/nationchest <番号> [国家名]"
   nationchest-sub-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/nation chest <番号>"
@@ -40,7 +38,6 @@ message:
   nationchest-nation-changed: "<#FF6B6B>⚠ <gray>所属国家が変わったため使用できません。"
   nationchest-not-enough-members: "<#FF6B6B>⚠ <gray>国家の人数が <white><min>人<gray> 以上必要です。"
   nationchest-in-use: "<#F4C95D>⌛ <gray>他のプレイヤーが使用中です。少し待ってください。"
-  nationchest-nation-not-found: "<#FF6B6B>⚠ <#67D5E8><nation><gray> 国家が見つかりません。"
   nationchest-storage-preparing: "<#F4C95D>⌛ <gray>国家倉庫を準備しています。"
   nationchest-load-failed: "<#FF6B6B>⚠ <gray>国家倉庫を開けませんでした。少し待ってください。"
   nationchest-title: "<#F4C95D>国家倉庫 <dark_gray>• <white>#<number> <#67D5E8><nation>"
@@ -72,7 +69,7 @@ message:
     <#F4C95D> setowner <dark_gray>· <white><名前> <国家|none>    <gray>所有権を変更
     <#F4C95D> cooldown <dark_gray>· <white><set|clear|info>      <gray>クールタイム管理
     <#F4C95D> combat <dark_gray>· <white><tag|untag|info>        <gray>戦闘タグ管理
-    <#F4C95D> nation <dark_gray>· <white><join|kick>             <gray>国家へ強制加入・追放
+    <#F4C95D> nation <dark_gray>· <white><join|kick|disband>     <gray>国家へ強制加入・追放・解体
     <#F4C95D> chestlog <dark_gray>· <white><国家> <番号> <ページ>    <gray>国家倉庫の記録を表示
     <#F4C95D> chatspy                              <gray>国家チャット監視を切替
     <#F4C95D> reload                               <gray>設定を再読み込み
@@ -105,12 +102,14 @@ message:
     <#F4C95D> clear <dark_gray>· <white><プレイヤー> <クールタイムID|all>
     <#F4C95D> info  <dark_gray>· <white><プレイヤー> <クールタイムID>
   admin-cooldown-invalid-duration: "<#FF6B6B>⚠ <gray>時間の形式が不正です。 <dark_gray>· 30s · 10m · 1h · 1d · 秒数"
+  admin-cooldown-unknown-id: "<#FF6B6B>⚠ <white><id><gray> は存在しないクールタイムIDです。 <dark_gray>· タブ補完から選んでください"
   admin-cooldown-set-success: "<#7EE081>✔ <#67D5E8><player><gray> の <white><id><gray> クールタイムを <white><duration><gray> に設定しました。"
   admin-cooldown-clear-success: "<#7EE081>✔ <#67D5E8><player><gray> の <white><id><gray> クールタイムを削除しました。"
   admin-cooldown-clear-all-success: "<#7EE081>✔ <#67D5E8><player><gray> のクールタイム <white><count>件<gray> をすべて削除しました。"
   admin-cooldown-none: "<#FF6B6B>⚠ <#67D5E8><player><gray> に <white><id><gray> クールタイムはありません。"
   admin-cooldown-info: "<#F4C95D>⌛ <#67D5E8><player><gray> の <white><id><gray> クールタイムは残り <white><remaining><gray> です。"
   admin-cooldown-bypassed: "<#F4C95D>▶ <#67D5E8><player><gray> はクールタイム無視権限のため適用されませんでした。"
+  admin-cooldown-not-saved: "<#FF6B6B>⚠ <#67D5E8><nation><gray> 国家の変更をファイルに保存できませんでした。今は適用されますが、再起動すると元に戻る可能性があります。 <dark_gray>· コンソールのログを確認してください"
   admin-combat-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin combat <tag|untag|info> <プレイヤー> [秒]"
   admin-combat-tag-success: "<#7EE081>✔ <#67D5E8><player><gray> に戦闘タグ <white><seconds>秒<gray> を適用しました。"
   admin-combat-untag-success: "<#7EE081>✔ <#67D5E8><player><gray> の戦闘タグを解除しました。"
@@ -120,16 +119,18 @@ message:
     <#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin nation <コマンド>
     <#F4C95D> join <dark_gray>· <white><国家> <プレイヤー>  <gray>国家へ強制加入 <dark_gray>(オンラインのみ)
     <#F4C95D> kick <dark_gray>· <white><プレイヤー>         <gray>所属国家から追放
+    <#F4C95D> disband <dark_gray>· <white><国家>          <gray>国家を解体 <dark_gray>(倉庫の中身も消えます)
   admin-nation-join-success: "<#7EE081>✔ <#67D5E8><player><gray> を <#67D5E8><nation><gray> 国家に加入させました。"
   admin-nation-join-already: "<#FF6B6B>⚠ <#67D5E8><player><gray> は既に <#67D5E8><nation><gray> 国家の所属です。"
   admin-nation-kick-success: "<#7EE081>✔ <#67D5E8><player><gray> を <#67D5E8><nation><gray> 国家から追放しました。"
   admin-nation-no-nation: "<#FF6B6B>⚠ <#67D5E8><player><gray> は国家に所属していません。"
-  admin-nation-leader-blocked: "<#FF6B6B>⚠ <#67D5E8><player><gray> は国家長です。 <dark_gray>· 先に解体または委任してください"
+  admin-nation-leader-blocked: "<#FF6B6B>⚠ <#67D5E8><player><gray> は国家長です。 <dark_gray>· 先に解体してください"
   admin-nation-not-found: "<#FF6B6B>⚠ <#67D5E8><nation><gray> 国家が見つかりません。"
   admin-chestlog-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiradmin chestlog <国家> <倉庫番号> <ページ>"
   admin-chestlog-disabled: "<#FF6B6B>⚠ <gray>国家倉庫の記録が無効です。 <dark_gray>· config.yml の nationchest.log-retention-days を1以上にしてサーバーを再起動してください"
   admin-chestlog-failed: "<#FF6B6B>⚠ <gray>国家倉庫の記録を読み込めませんでした。しばらくして再試行してください。"
-  admin-chestlog-empty: "<#F4C95D>▶ <#67D5E8><nation><gray> 国家倉庫に記録がありません。"
+  admin-chestlog-empty: "<#F4C95D>▶ <#67D5E8><nation><gray> 国家倉庫 <white>#<number><gray> に記録がありません。"
+  admin-chestlog-page-empty: "<#F4C95D>▶ <#67D5E8><nation><gray> 国家倉庫 <white>#<number><gray> の記録に <white><page>ページ<gray> はありません。"
   admin-chestlog-header: "<#F4C95D>▶ <#67D5E8><nation><gray> 国家倉庫 <white>#<number><gray> の記録 <dark_gray>· <white><page><gray>ページ"
   admin-chestlog-deposit: "<dark_gray><time> <#67D5E8><player> <#7EE081>入れた <white><item> ×<amount>"
   admin-chestlog-withdraw: "<dark_gray><time> <#67D5E8><player> <#FF6B6B>取った <white><item> ×<amount>"
@@ -141,17 +142,17 @@ message:
   core-owner-already: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアは既に <#67D5E8><owner><gray> の所有です。"
   core-owner-clear-success: "<#7EE081>✔ <#F4C95D><name><gray> コアの所有国家を解除しました。"
   core-owner-already-unowned: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアには所有国家がありません。"
-  core-owner-nation-not-found: "<#FF6B6B>⚠ <#67D5E8><nation><gray> 国家が見つかりません。"
   core-duplicate-name: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアは既に存在します。"
+  core-name-not-loaded: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアは cores.yml にありますが、読み込まれていません。 <dark_gray>· ワールドを読み込むか、サーバーを停止して cores.yml から削除してください"
   core-not-found: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアが見つかりません。"
   core-teleport-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/coretp <名前>"
-  core-teleport-no-nation: "<#FF6B6B>⚠ <gray>国家に所属していません。 <dark_gray>· /nation create"
   core-teleport-not-owner: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアは <#67D5E8><owner><gray> の所有です。"
+  core-teleport-unclaimed: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアを占領している国家はありません。"
   core-teleport-not-set: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアの移動地点が設定されていません。"
   core-teleport-success: "<#7EE081>✔ <#F4C95D><name><gray> コアへ移動しました。"
   core-teleport-failed: "<#FF6B6B>⚠ <#F4C95D><name><gray> コアへ移動できませんでした。少し待ってください。"
   core-teleport-cooldown: "<#F4C95D>⌛ <#F4C95D><name><gray> コア移動のクールタイムは残り <white><remaining><gray> です。"
-  teleport-warmup: "<#F4C95D>⌛ <white><seconds>秒<gray> 後に移動します。 <dark_gray>· 移動やダメージでキャンセル"
+  teleport-warmup: "<#F4C95D>⌛ <white><seconds>秒<gray> 後に移動します。 <dark_gray>· 移動したり攻撃を受けたりするとキャンセル"
   teleport-warmup-cancelled: "<#FF6B6B>⚠ <gray>移動をキャンセルしました。"
   teleport-warmup-already: "<#F4C95D>⌛ <gray>既に移動を準備しています。"
   core-list-header: "<#F4C95D>⚔ <gray>コア一覧 <white><count>個 <dark_gray>· <gray>戦争 <war>"
@@ -237,7 +238,6 @@ message:
   nation-create-cooldown: "<#F4C95D>⌛ <gray>国家作成のクールタイムは残り <white><remaining><gray> です。"
   nation-not-leader: "<#FF6B6B>⚠ <gray>国家長のみ使用できます。"
   nation-not-coleader: "<#FF6B6B>⚠ <gray>副国家長以上のみ使用できます。"
-  nation-player-not-found: "<#FF6B6B>⚠ <#67D5E8><player><gray> が見つかりません。"
   nation-invite-already-member: "<#FF6B6B>⚠ <#67D5E8><player><gray> は既に国家に所属しています。"
   nation-invite-success: "<#7EE081>✔ <#67D5E8><player><gray> を国家に招待しました。"
   nation-invite-received: "<#F4C95D>▶ <#67D5E8><nation><gray> 国家から招待が届きました。 <dark_gray>· /nation accept"
@@ -266,6 +266,7 @@ message:
   nation-demoted: "<#F4C95D>▶ <gray>国家員へ降格しました。"
   nation-demote-invalid: "<#FF6B6B>⚠ <#67D5E8><player><gray> は降格できない役職です。"
   nation-disband-success: "<#7EE081>✔ <#67D5E8><name><gray> 国家を解体しました。"
+  nation-disband-failed: "<#FF6B6B>⚠ <#67D5E8><name><gray> 国家を解体できませんでした。少し待ってください。"
   nation-disband-broadcast: "<#F4C95D>▶ <#67D5E8><name><gray> 国家が解体されました。"
   nation-teleport-invalid-slot: "<#FF6B6B>⚠ <gray>テレポート番号は <white>1<gray>～<white><max><gray> です。"
   nation-teleport-not-set: "<#FF6B6B>⚠ <gray>国家テレポート <white><number>番<gray> 地点が設定されていません。 <dark_gray>· /nation setteleport <number>"
@@ -276,6 +277,7 @@ message:
   nation-setteleport-cooldown: "<#F4C95D>⌛ <gray>テレポート地点設定のクールタイムは残り <white><remaining><gray> です。"
   nation-chat-enabled: "<#7EE081>✔ <gray>チャットを <#67D5E8>国家チャット<gray> に切り替えました。"
   nation-chat-disabled: "<#F4C95D>▶ <gray>チャットを <white>全体チャット<gray> に切り替えました。"
+  nation-chat-nation-changed: "<#FF6B6B>⚠ <gray>所属国家が変わったため、メッセージは送信されませんでした。"
   nation-chat-format: "<#67D5E8>[国家] <player> <dark_gray>» <white><message>"
   nation-chat-name-leader: "<#F4C95D><player>"
   nation-chat-name-coleader: "<#7EE081><player>"
@@ -301,6 +303,7 @@ core-menu:
       unclaimed: "<gray>未占領 <dark_gray>• <gray>移動不可"
     display-name: "<#F4C95D>⚔ <white><name>"
     lore:
+    - "<status>"
     - ''
     - "<gray>ID        <white><id>"
     - "<gray>所有国家  <#67D5E8><owner>"

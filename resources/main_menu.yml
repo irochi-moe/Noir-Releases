@@ -8,7 +8,6 @@
 # ============================================================
 
 menus:
-
   # 메인 메뉴 (3줄): 개인[11] / 코어[13] / 국가[15]
   main:
     rows: 3
@@ -54,13 +53,13 @@ menus:
         slot: 22
         material: ARROW
 
-  # 국가 메뉴 (5줄): 창고[둘째 줄] / 텔레포트[셋째 줄] / 색상[31] / 뒤로[40]
+  # 국가 메뉴 (5줄): 창고·텔레포트[둘째 줄, 넘치면 셋째 줄] / 색상[31] / 뒤로[40]
   nation:
     rows: 5
     background:
       material: GRAY_STAINED_GLASS_PANE
     items:
-      # 국가창고 버튼은 둘째 줄에, 국가 텔레포트 버튼은 셋째 줄에 가운데 정렬로 깔립니다.
+      # 국가창고 버튼은 2·3번째 칸, 국가 텔레포트 버튼은 5~8번째 칸 자리가 고정이고, 넘치면 둘째 줄에서 셋째 줄로 내려갑니다.
       # 개수는 config.yml 의 nationchest.max-number 와 nation.teleport-slots 로만 정합니다.
       chest:
         material: CHEST
@@ -81,6 +80,7 @@ menus:
 
   # 국가 색상 메뉴 (5줄): 색상 16종[9-24] / 초기화[36] / 뒤로[40]
   # 색상 이름 문구는 lang/<locale>.yml 의 main-menu.nation-color.colors.<값>.name 에 있습니다.
+  # 색상을 모두 빼려면 colors: {} 로 적으세요. 통째로 지우면 아래 기본 색상을 씁니다.
   nation-color:
     rows: 5
     background:
@@ -160,18 +160,22 @@ menus:
 
 sounds:
   open:
+    enabled: true
     sound: BLOCK_ENDER_CHEST_OPEN
     volume: 0.6
     pitch: 1.2
   click:
+    enabled: true
     sound: UI_BUTTON_CLICK
     volume: 0.7
     pitch: 1.1
   close:
+    enabled: true
     sound: BLOCK_ENDER_CHEST_CLOSE
     volume: 0.6
     pitch: 1.0
   error:
+    enabled: true
     sound: ENTITY_VILLAGER_NO
     volume: 0.7
     pitch: 1.0
