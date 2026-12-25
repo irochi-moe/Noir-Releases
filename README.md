@@ -60,7 +60,7 @@ Noir와 Noir-Addon은 모두 유료입니다. 구매와 다운로드는 [디스�
 
 ## 문의
 
-버그 신고와 기능 제안은 [Issues](https://github.com/irochi-moe/Noir-Releases/issues)에, 그 밖의 이야기는 [디스코드](https://discord.irochi.moe)에 남겨 주세요.
+버그 신고와 기능 제안은 [Issues](https://github.com/irochi-moe/Noir-Releases/issues)에, 그 밖의 이야기는 [디스코드](https://discord.com/invite/SFffW7tr5r)에 남겨 주세요.
 
 ---
 
