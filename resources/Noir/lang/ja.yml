@@ -440,13 +440,13 @@ main-menu:
           display-name: "<#FFB6C9><b>国家色設定</b>"
           lore:
           - "<gray>現在の色  <nation-color><color-name>"
-          - "<gray>副国家長以上のみ変更できます。"
+          - "<gray>権限を持つ副国家長以上のみ変更できます。"
           - ''
           - "<#F4C95D>▶ クリックして設定"
         unavailable:
           display-name: "<dark_gray><b>国家色設定</b>"
           lore:
-          - "<gray>副国家長以上のみ変更できます。"
+          - "<gray>権限を持つ副国家長以上のみ変更できます。"
           - ''
           - "<#FF6B6B>権限なし"
       back:

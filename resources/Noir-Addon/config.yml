@@ -1,0 +1,45 @@
+# ============================================================
+#  Noir-Addon 설정
+# ============================================================
+# 프리셋을 추가하면 lang/*.yml 에 같은 id 의 문구 키를 함께 추가해야 합니다.
+# 프리셋 소유 권한은 irochi.noiraddon.killmessage.<id> / irochi.noiraddon.title.<id> 입니다.
+
+# 킬 메시지 선택 메뉴입니다.
+kill-message:
+  menu-rows: 3
+  # 권한이 없는 프리셋을 표시할 재료입니다.
+  locked-material: GRAY_DYE
+  reset:
+    material: REDSTONE
+    slot: 22
+  presets:
+    classic:
+      material: IRON_SWORD
+      slot: 10
+    thunder:
+      material: NETHERITE_SWORD
+      slot: 12
+
+# 칭호 선택 메뉴입니다.
+title:
+  menu-rows: 3
+  locked-material: GRAY_DYE
+  reset:
+    material: REDSTONE
+    slot: 22
+  presets:
+    knight:
+      material: IRON_HELMET
+      slot: 10
+    dragon:
+      material: DRAGON_HEAD
+      slot: 12
+
+# 두 메뉴가 함께 쓰는 설정입니다.
+menu:
+  background: GRAY_STAINED_GLASS_PANE
+  # 뒤로가기 버튼이 실행할 명령어입니다. 비우면 버튼을 숨깁니다.
+  back-command: "메뉴"
+  back:
+    material: ARROW
+    slot: 26

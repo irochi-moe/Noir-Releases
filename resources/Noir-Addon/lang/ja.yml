@@ -1,0 +1,60 @@
+# ============================================================
+#  Noir-Addon 日本語言語ファイル
+# ============================================================
+#  - message.* はチャット・コマンド、menu.* は選択メニュー、
+#    kill-message.* / title.* はプリセットの文言です。
+#  - 不足しているキーはプラグイン同梱の翻訳で補い、それでも無ければ英語を使います。
+#  - 文言には MiniMessage タグ(<gray>, <#RRGGBB>, <b>...)を使い、
+#    <killer> のようなタグの位置に値が入ります。
+#
+#  色のルール (Noir と同じ)
+#  - 先頭の記号で状況を区別します : ⚠ <#FF6B6B> エラー / ✔ <#7EE081> 成功 / ▶ <#F4C95D> 案内
+#  - 本文 <gray> · 値 <white> · プレイヤー <#67D5E8> · ヒント <dark_gray>
+# ============================================================
+message:
+  command-player-only: "<#FF6B6B>⚠ <gray>ゲーム内でのみ使用できます。"
+  command-desc-killmessage: キルメッセージ選択メニュー
+  command-desc-title: 称号選択メニュー
+  command-desc-admin: Noir-Addon 管理コマンド
+  admin-usage: "<#F4C95D>▶ <gray>使い方 <dark_gray>· <white>/noiraddon reload"
+  reload-complete: "<#7EE081>✔ <gray>設定を再読み込みしました。"
+  reload-failed: "<#FF6B6B>⚠ <gray>設定の再読み込みに失敗しました。コンソールを確認してください。"
+menu:
+  kill-message:
+    title: "キルメッセージ選択"
+  title:
+    title: "称号選択"
+  preset-lore:
+    - "<gray>プレビュー <dark_gray>· <reset><preview>"
+    - "<status>"
+  status-selected: "<#7EE081>✔ 使用中"
+  status-available: "<#F4C95D>▶ クリックで適用"
+  status-locked: "<#FF6B6B>⚠ 使用できません"
+  sample-victim: "スティーブ"
+  sample-weapon: "剣"
+  applied: "<#7EE081>✔ <gray>適用しました <dark_gray>· <reset><name>"
+  reset-done: "<#7EE081>✔ <gray>初期状態に戻しました。"
+  locked: "<#FF6B6B>⚠ <gray>このプリセットを使用する権限がありません。"
+  reset:
+    display-name: "<#FF6B6B>リセット"
+    lore:
+      - "<gray>選択中のプリセットを解除します。"
+  back:
+    display-name: "<gray>戻る"
+kill-message:
+  fist: "素手"
+  presets:
+    classic:
+      name: "<white>クラシック"
+      format: "<#67D5E8><victim><gray>は<#67D5E8><killer><gray>の<white><weapon><gray>に倒されました。"
+    thunder:
+      name: "<#F4C95D>天罰"
+      format: "<#F4C95D>⚡ <#67D5E8><killer><gray>が<white><weapon><gray>で<#67D5E8><victim><gray>に天罰を下しました。"
+title:
+  presets:
+    knight:
+      name: "<white>騎士"
+      prefix: "<gray>[<white>騎士<gray>] "
+    dragon:
+      name: "<#FF6B6B>竜殺し"
+      prefix: "<gray>[<#FF6B6B>竜殺し<gray>] "

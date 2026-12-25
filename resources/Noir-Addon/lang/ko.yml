@@ -1,0 +1,60 @@
+# ============================================================
+#  Noir-Addon 한국어 언어 파일
+# ============================================================
+#  - message.* 는 채팅·명령어, menu.* 는 선택 메뉴,
+#    kill-message.* / title.* 는 프리셋 문구입니다.
+#  - 빠진 키는 플러그인에 들어 있는 번역으로 채우고, 그래도 없으면 영어를 씁니다.
+#  - 문구에는 MiniMessage 태그(<gray>, <#RRGGBB>, <b>...)를 쓰고,
+#    <killer> 같은 태그 자리에 값이 들어갑니다.
+#
+#  색 규칙 (Noir 와 동일)
+#  - 앞에 붙는 기호로 상황을 구분합니다 : ⚠ <#FF6B6B> 오류 / ✔ <#7EE081> 성공 / ▶ <#F4C95D> 안내
+#  - 본문 <gray> · 값 <white> · 플레이어 <#67D5E8> · 힌트 <dark_gray>
+# ============================================================
+message:
+  command-player-only: "<#FF6B6B>⚠ <gray>게임 내에서만 사용할 수 있습니다."
+  command-desc-killmessage: 킬 메시지 선택 메뉴
+  command-desc-title: 칭호 선택 메뉴
+  command-desc-admin: Noir-Addon 관리 명령어
+  admin-usage: "<#F4C95D>▶ <gray>사용법 <dark_gray>· <white>/noiraddon reload"
+  reload-complete: "<#7EE081>✔ <gray>설정을 다시 불러왔습니다."
+  reload-failed: "<#FF6B6B>⚠ <gray>설정을 다시 불러오지 못했습니다. 콘솔을 확인하세요."
+menu:
+  kill-message:
+    title: "킬 메시지 선택"
+  title:
+    title: "칭호 선택"
+  preset-lore:
+    - "<gray>미리보기 <dark_gray>· <reset><preview>"
+    - "<status>"
+  status-selected: "<#7EE081>✔ 사용 중"
+  status-available: "<#F4C95D>▶ 클릭하여 적용"
+  status-locked: "<#FF6B6B>⚠ 사용할 수 없습니다"
+  sample-victim: "스티브"
+  sample-weapon: "검"
+  applied: "<#7EE081>✔ <gray>적용했습니다 <dark_gray>· <reset><name>"
+  reset-done: "<#7EE081>✔ <gray>기본 상태로 되돌렸습니다."
+  locked: "<#FF6B6B>⚠ <gray>이 프리셋을 사용할 권한이 없습니다."
+  reset:
+    display-name: "<#FF6B6B>초기화"
+    lore:
+      - "<gray>선택한 프리셋을 해제합니다."
+  back:
+    display-name: "<gray>뒤로가기"
+kill-message:
+  fist: "맨손"
+  presets:
+    classic:
+      name: "<white>클래식"
+      format: "<#67D5E8><victim><gray>이(가) <#67D5E8><killer><gray>의 <white><weapon><gray>에 쓰러졌습니다."
+    thunder:
+      name: "<#F4C95D>천벌"
+      format: "<#F4C95D>⚡ <#67D5E8><killer><gray>이(가) <white><weapon><gray>(으)로 <#67D5E8><victim><gray>에게 천벌을 내렸습니다."
+title:
+  presets:
+    knight:
+      name: "<white>기사"
+      prefix: "<gray>[<white>기사<gray>] "
+    dragon:
+      name: "<#FF6B6B>용사냥꾼"
+      prefix: "<gray>[<#FF6B6B>용사냥꾼<gray>] "

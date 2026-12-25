@@ -1,0 +1,60 @@
+# ============================================================
+#  Noir-Addon English language file
+# ============================================================
+#  - message.* is chat and commands, menu.* is the selection menu,
+#    kill-message.* / title.* are the preset texts.
+#  - Missing keys fall back to the translation bundled with the plugin, then to English.
+#  - Text uses MiniMessage tags (<gray>, <#RRGGBB>, <b>...), and values are
+#    filled in where tags such as <killer> appear.
+#
+#  Color rules (same as Noir)
+#  - The leading symbol tells the situation : ⚠ <#FF6B6B> error / ✔ <#7EE081> success / ▶ <#F4C95D> notice
+#  - Body <gray> · values <white> · players <#67D5E8> · hints <dark_gray>
+# ============================================================
+message:
+  command-player-only: "<#FF6B6B>⚠ <gray>This command can only be used in game."
+  command-desc-killmessage: Kill message selection menu
+  command-desc-title: Title selection menu
+  command-desc-admin: Noir-Addon admin command
+  admin-usage: "<#F4C95D>▶ <gray>Usage <dark_gray>· <white>/noiraddon reload"
+  reload-complete: "<#7EE081>✔ <gray>Configuration reloaded."
+  reload-failed: "<#FF6B6B>⚠ <gray>Failed to reload the configuration. Check the console."
+menu:
+  kill-message:
+    title: "Select Kill Message"
+  title:
+    title: "Select Title"
+  preset-lore:
+    - "<gray>Preview <dark_gray>· <reset><preview>"
+    - "<status>"
+  status-selected: "<#7EE081>✔ In use"
+  status-available: "<#F4C95D>▶ Click to apply"
+  status-locked: "<#FF6B6B>⚠ Not available"
+  sample-victim: "Steve"
+  sample-weapon: "Sword"
+  applied: "<#7EE081>✔ <gray>Applied <dark_gray>· <reset><name>"
+  reset-done: "<#7EE081>✔ <gray>Restored to default."
+  locked: "<#FF6B6B>⚠ <gray>You do not have permission to use this preset."
+  reset:
+    display-name: "<#FF6B6B>Reset"
+    lore:
+      - "<gray>Clears the selected preset."
+  back:
+    display-name: "<gray>Back"
+kill-message:
+  fist: "bare hands"
+  presets:
+    classic:
+      name: "<white>Classic"
+      format: "<#67D5E8><victim><gray> was slain by <#67D5E8><killer><gray>'s <white><weapon><gray>."
+    thunder:
+      name: "<#F4C95D>Thunderbolt"
+      format: "<#F4C95D>⚡ <#67D5E8><killer><gray> smote <#67D5E8><victim><gray> with <white><weapon><gray>."
+title:
+  presets:
+    knight:
+      name: "<white>Knight"
+      prefix: "<gray>[<white>Knight<gray>] "
+    dragon:
+      name: "<#FF6B6B>Dragonslayer"
+      prefix: "<gray>[<#FF6B6B>Dragonslayer<gray>] "

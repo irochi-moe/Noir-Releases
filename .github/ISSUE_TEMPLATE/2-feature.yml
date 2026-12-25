@@ -21,6 +21,7 @@ body:
               - 명령어 · 권한
               - 설정 파일 · 문구 (lang)
               - 연동 (dynmap · PlaceholderAPI)
+              - Noir-Addon (킬 메시지 · 칭호)
               - 그 외
       validations:
           required: true

@@ -10,8 +10,8 @@ body:
           required: false
     - type: input
       attributes:
-          label: Noir 버전
-          description: '`/version Noir` 결과를 적어주세요. 예시: 1.0'
+          label: 플러그인 버전
+          description: '`/version Noir` 결과를 적어주세요. Noir-Addon 문제라면 `/version NoirAddon` 결과도 적어주세요. 예시: Noir 1.0 / Noir-Addon 1.0'
       validations:
           required: true
     - type: input
@@ -55,6 +55,7 @@ body:
       attributes:
           label: 함께 쓰는 연동 플러그인 (선택)
           options:
+              - label: Noir-Addon
               - label: dynmap
               - label: PlaceholderAPI
       validations:

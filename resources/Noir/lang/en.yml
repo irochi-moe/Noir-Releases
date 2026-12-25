@@ -440,13 +440,13 @@ main-menu:
           display-name: "<#FFB6C9><b>Set Nation Color</b>"
           lore:
           - "<gray>Current color  <nation-color><color-name>"
-          - "<gray>Vice leaders and above can change it."
+          - "<gray>Only vice leaders and above with permission can change it."
           - ''
           - "<#F4C95D>▶ Click to configure"
         unavailable:
           display-name: "<dark_gray><b>Set Nation Color</b>"
           lore:
-          - "<gray>Vice leaders and above can change it."
+          - "<gray>Only vice leaders and above with permission can change it."
           - ''
           - "<#FF6B6B>No permission"
       back:

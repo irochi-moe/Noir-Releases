@@ -17,6 +17,7 @@
 - **국가:** 역할, 전용 채팅, 텔레포트 지점, 공용 창고를 제공합니다.
 - **전투 규칙:** 전투 중에 접속을 끊으면 사망하고, 같은 국가원에게는 피해를 줄 수 없습니다.
 - **메뉴:** 명령어 대신 GUI로 창고, 텔레포트, 코어 현황을 쓸 수 있습니다.
+- **꾸미기:** [Noir-Addon](https://github.com/irochi-moe/Noir-Releases/wiki/Noir-Addon)을 함께 설치하면 킬 메시지와 칭호를 고를 수 있습니다.
 - **언어:** 플레이어의 게임 언어에 맞춰 한국어, 영어, 일본어로 나옵니다.
 
 ## 필요 환경
@@ -28,6 +29,11 @@
 | 선택 연동 | dynmap, PlaceholderAPI |
 
 ## 설치
+
+| 파일 | 내용 |
+|---|---|
+| `Noir-<version>.jar` | 본체 |
+| `Noir-Addon-<version>.jar` | 킬 메시지와 칭호 메뉴. 필요할 때만 설치 |
 
 1. [Releases](https://github.com/irochi-moe/Noir-Releases/releases)에서 `Noir-<version>.jar`를 받습니다.
 2. 서버의 `plugins/` 폴더에 넣고 서버를 켭니다.
@@ -43,7 +49,9 @@
 | | [설정](https://github.com/irochi-moe/Noir-Releases/wiki/%EC%84%A4%EC%A0%95) | |
 | | [문제 해결](https://github.com/irochi-moe/Noir-Releases/wiki/%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0) | |
 
-기본 설정 파일은 [resources](resources) 폴더에 있습니다.
+킬 메시지와 칭호는 [Noir-Addon](https://github.com/irochi-moe/Noir-Releases/wiki/Noir-Addon) 문서에 있습니다.
+
+기본 설정 파일은 [resources/Noir](resources/Noir)와 [resources/Noir-Addon](resources/Noir-Addon) 폴더에 있습니다.
 
 ## 문의
 
