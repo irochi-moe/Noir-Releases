@@ -2,7 +2,7 @@
 
 국가끼리 코어를 두고 싸우는 마인크래프트 점령전 플러그인입니다. **유료 플러그인**이며, 아직 판매를 시작하지 않았습니다.
 
-[다운로드](https://github.com/irochi-moe/Noir-Releases/releases) · [위키](https://github.com/irochi-moe/Noir-Releases/wiki) · [문의](https://github.com/irochi-moe/Noir-Releases/issues)
+[구매·다운로드](https://discord.com/invite/SFffW7tr5r) · [위키](https://github.com/irochi-moe/Noir-Releases/wiki) · [문의](https://github.com/irochi-moe/Noir-Releases/issues)
 
 ## 어떻게 진행되나요?
 
@@ -30,8 +30,8 @@
 
 ## 구매와 라이선스
 
-Noir와 Noir-Addon은 모두 유료입니다. 가격과 구매 방법은 아직 정해지지 않았고, 라이선스와 서버 IP로 사용을 관리할 예정입니다.
-정해지는 내용은 [구매와 라이선스](https://github.com/irochi-moe/Noir-Releases/wiki/%EA%B5%AC%EB%A7%A4%EC%99%80-%EB%9D%BC%EC%9D%B4%EC%84%A0%EC%8A%A4)에서 안내합니다.
+Noir와 Noir-Addon은 모두 유료입니다. 구매와 다운로드는 [디스코드](https://discord.com/invite/SFffW7tr5r)에서 할 수 있게 준비하고 있으며, 라이선스와 서버 IP로 사용을 관리할 예정입니다.
+가격 등 자세한 내용은 [구매와 라이선스](https://github.com/irochi-moe/Noir-Releases/wiki/%EA%B5%AC%EB%A7%A4%EC%99%80-%EB%9D%BC%EC%9D%B4%EC%84%A0%EC%8A%A4)에서 안내합니다.
 
 ## 설치
 
@@ -40,7 +40,7 @@ Noir와 Noir-Addon은 모두 유료입니다. 가격과 구매 방법은 아직 
 | `Noir-<version>.jar` | 본체 |
 | `Noir-Addon-<version>.jar` | 킬 메시지와 칭호 메뉴. 필요할 때만 설치 |
 
-1. [Releases](https://github.com/irochi-moe/Noir-Releases/releases)에서 `Noir-<version>.jar`를 받습니다.
+1. [디스코드](https://discord.com/invite/SFffW7tr5r)에서 `Noir-<version>.jar`를 받습니다.
 2. 서버의 `plugins/` 폴더에 넣고 서버를 켭니다.
 3. [설치와 첫 전쟁](https://github.com/irochi-moe/Noir-Releases/wiki/%EC%84%A4%EC%B9%98%EC%99%80-%EC%B2%AB-%EC%A0%84%EC%9F%81)을 따라 코어를 세우고 전쟁을 열어 봅니다.
 
@@ -64,4 +64,4 @@ Noir와 Noir-Addon은 모두 유료입니다. 가격과 구매 방법은 아직 
 
 ---
 
-제작: Yellim, Irochi · [irochi.moe](https://irochi.moe)
+Copyright © 2026 Yellim, Irochi. All rights reserved. · [irochi.moe](https://irochi.moe)
